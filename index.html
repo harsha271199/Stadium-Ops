@@ -2267,6 +2267,31 @@
   #screen-my-team .mt-more > div[style*="padding:0 12px"]{padding:10px 0 0!important}
   #screen-my-team .mt-more [id^="fb-form-"]{padding:10px 0 0!important;border:0!important}
   #screen-my-team .mt-ro{font-size:13px;color:var(--text-2);font-weight:700}
+
+  /* fix-181 */
+  body.ui-quiet #float-contact-btn{display:none!important}
+  body.ui-quiet #install-banner{display:none!important}
+  #lh-wip{display:flex;align-items:flex-start;gap:10px;background:#FFF8E6;border:1px solid #F5D58A;color:#6B4A00;border-radius:14px;padding:12px 14px;margin:12px 16px 0;font-size:14px;line-height:1.35}
+  [data-theme="dark"] #lh-wip{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.35);color:#F7C58A}
+  #lh-wip b{display:block;font-size:15px}
+  #lh-wip button{margin-left:auto;flex:none;width:36px;height:36px;border-radius:10px;border:0;background:transparent;color:inherit;font-size:20px;cursor:pointer}
+  #screen-inventory .iv-grp{margin:0 0 10px}
+  #screen-inventory .iv-grp .inv-cat-header{display:flex!important;align-items:center;gap:12px;cursor:pointer;position:static!important;margin:0 0 8px!important}
+  #screen-inventory .iv-gi{width:40px;height:40px;min-width:40px;border-radius:12px;background:var(--bg-elevated);color:var(--text-2);display:flex;align-items:center;justify-content:center}
+  #screen-inventory .iv-grp.done .iv-gi{background:#16A34A;color:#fff}
+  #screen-inventory .iv-gt{flex:1;min-width:0}
+  #screen-inventory .iv-gt b{display:block;font-size:16px}
+  #screen-inventory .iv-gs{font-size:13px;font-weight:700;color:var(--text-2)}
+  #screen-inventory .iv-grp.done .iv-gs{color:#15803D}
+  [data-theme="dark"] #screen-inventory .iv-grp.done .iv-gs{color:#6EE7A0}
+  #screen-inventory .iv-gc{color:var(--text-2);transition:transform .2s}
+  #screen-inventory .iv-grp:not(.closed) .iv-gc{transform:rotate(180deg)}
+  #screen-inventory .iv-grp:not(.closed) > .inv-cat-header{border-color:#17663A!important;border-width:2px!important}
+  #inv-items-list:not(.iv-searching):not(.inv-blank-only) .iv-grp.closed .inv-item-card{display:none!important}
+  #screen-inventory .iv-exp{display:block;font-size:13px;font-weight:700;margin-top:3px;color:#A15C07}
+  #screen-inventory .iv-exp.ok{color:#15803D}
+  [data-theme="dark"] #screen-inventory .iv-exp{color:#F7C58A}
+  [data-theme="dark"] #screen-inventory .iv-exp.ok{color:#6EE7A0}
 </style>
 </head>
 <body>
@@ -5266,7 +5291,7 @@
     Date.prototype[fn]=function(loc,opt){opt=Object.assign({timeZone:'America/Phoenix'},opt||{});return orig.call(this,loc,opt);};
   });
 })();
-const BUILD_TAG = '2026-11-28-fix-180';
+const BUILD_TAG = '2026-11-28-fix-181';
 const state = {
   user: null,
   attendance: 'not_started',
@@ -5665,6 +5690,9 @@ function localISODate(){ return stadiumDay(); }
 // test, so nothing from before this date is ever treated as "today" — even in
 // the small hours before the usual 6 AM roll-over.
 const FIRST_GAME_DAY = '2026-10-03';
+// fix-181: set to false to bring back the automatic alerts/contacts pop-ups and the chat button.
+const UI_QUIET = true;
+if (UI_QUIET) { try { document.addEventListener('DOMContentLoaded', () => document.body.classList.add('ui-quiet')); if (document.body) document.body.classList.add('ui-quiet'); } catch (e) {} }
 function stadiumDay() {
   const d = calendarISODate();
   const sd = arizonaNowMinutes() < 360 ? prevISODate(d) : d;
@@ -9234,7 +9262,13 @@ function renderHome() {
 // one source of truth, update GAME_INFO each week and everything here follows.
 
 // ── fix-177: lead / supervisor home header + Report an app problem ──
+function lhWip() {
+  let seen = false; try { seen = localStorage.getItem('lh_wip_closed_v1') === '1'; } catch (e) {}
+  const top = document.getElementById('lh-top'); if (!top || seen || document.getElementById('lh-wip')) return;
+  top.insertAdjacentHTML('afterend', '<div id="lh-wip" role="note"><span><b>New look, still updating</b>Some screens still have the old look while we finish them. Everything works the same.</span><button type="button" aria-label="Close" onclick="try{localStorage.setItem(\'lh_wip_closed_v1\',\'1\')}catch(e){};this.parentNode.remove()">×</button></div>');
+}
 function lhHeader(u) {
+  lhWip();
   const r = document.getElementById('lh-role'), d = document.getElementById('lh-date'); if (!r || !u) return;
   r.textContent = u.isSubcontractor ? 'Subcontractor stand' : u.isNpo ? (u.npoCanManageTeam ? 'NPO lead' : 'NPO') : u.role === 'supervisor' ? 'Supervisor' : u.role === 'lead' ? 'Stand lead' : 'Stand worker';
   const g = document.getElementById('home-game-date'); if (d) d.textContent = g ? g.textContent : '';
@@ -9243,7 +9277,7 @@ let _lhBugKind = 'Something broke';
 function lhBugOpen() {
   lhBugClose();
   const ov = document.createElement('div'); ov.id = 'lh-bug-sheet'; ov.onclick = e => { if (e.target === ov) lhBugClose(); };
-  const kinds = ['Something broke', 'Too slow', 'Confusing', 'Idea'];
+  const kinds = ['Something broke', 'Idea'];
   ov.innerHTML = '<section role="dialog" aria-label="Report an app problem"><span style="font-size:18px;font-weight:800">Report an app problem</span>' +
     '<div class="bt">' + kinds.map(k => '<button type="button" class="' + (k === _lhBugKind ? 'on' : '') + '" onclick="_lhBugKind=this.textContent;this.parentNode.querySelectorAll(\'button\').forEach(b=>b.classList.toggle(\'on\',b===this))">' + k + '</button>').join('') + '</div>' +
     '<label for="lh-bug-text" style="font-size:14px;font-weight:700">What happened?</label><textarea id="lh-bug-text" rows="3" maxlength="1000" placeholder="e.g. Count Out froze after I tapped Save"></textarea>' +
@@ -13048,6 +13082,7 @@ function prepareRequestHub(){
   const exBtn=document.getElementById('req-hub-existing-btn');
   if(exBtn){
     exBtn.style.display=(leadership||standLeader)?'':'none';
+    if(!leadership&&state.user&&state.user.role==='lead'&&!isLimitedAreaLead())exBtn.style.display='none'; // fix-181: Open now shows the same list
     exBtn.onclick=leadership?openLeadershipRequests:requestHubOpenExisting;
     const lbl=exBtn.querySelector('.smb-label');
     if(lbl&&lbl.firstChild&&lbl.firstChild.nodeType===3)lbl.firstChild.nodeValue=leadership?'All Requests · today ':(isLimitedAreaLead()?'All My Stands · Requests today ':'My Stand · Requests today ');
@@ -17831,6 +17866,7 @@ function showContactPopup() {
 
 // Show contact popup on first login of the day
 function maybeShowContactPopup() {
+  if (UI_QUIET) return;
   if (!_contacts.length || !_contacts.some(c=>c.phone)) return;
   const key = 'contact_popup_' + new Date().toDateString();
   if (localStorage.getItem(key)) return;
@@ -20562,6 +20598,7 @@ function maybeAutoPromptPush(role) {
   const key = 'alerts_sheet_' + new Date().toDateString();
   let seen = false; try { seen = !!localStorage.getItem(key); } catch (e) {}
   if (seen) return;
+  if (UI_QUIET) return;
   try { localStorage.setItem(key, '1'); } catch (e) {}
   setTimeout(() => showAlertsSetup(false), 1200);
 }
@@ -22256,6 +22293,7 @@ function renderInvItems() {
   const catIcon = {CHARGEABLES:'💲','NON-CHARGEABLES':'🧾',SUPPLIES:'📦','ADD-ONS (OPTIONAL)':'➕'};
   let html = '';
   let lastCat = null;
+  const ivG = {};
   // Items arrive in the exact order of the real paper form (getStandSheet
   // orders by id — insertion order — not alphabetically), so a straight
   // pass with a "category changed" check gives clean section headers
@@ -22269,7 +22307,8 @@ function renderInvItems() {
     // Sections follow Yellow Dog: Chargeables / Non-Chargeables / Supplies,
     // so nobody stops after the beer and skips the cups, gloves and BIBs.
     const cat = invSectionOf(item);
-    if (cat !== lastCat) {
+    const grp = ivGroupOf(item), ivStart = html.length;
+    if (false) {
       html += '<div class="inv-cat-header" data-cat="' + escapeAttr(cat) + '">' + escapeHtml(({CHARGEABLES:'Chargeables','NON-CHARGEABLES':'Non-chargeables',SUPPLIES:'Supplies','ADD-ONS (OPTIONAL)':'Add-ons (optional)'})[cat] || cat) + ' <span class="inv-sec-left" data-sec="' + escapeAttr(cat) + '" style="font-weight:700;letter-spacing:0;color:var(--text-2)"></span></div>';
       lastCat = cat;
     }
@@ -22279,7 +22318,7 @@ function renderInvItems() {
     const unitWord = unit ? unit.toUpperCase() : 'COUNT';
     const meta = [item._fromCountIn ? '➕ ' + (item._fromCountIn === true ? 'Added today' : item._fromCountIn) + ' — not on the sheet' : '', item.pack, (!item._fromCountIn && item.expStart !== '' && item.expStart != null) ? 'Exp start ' + item.expStart : ''].filter(Boolean).map(escapeHtml).join(' · ');
     const box = (field, big, extra) => '<input type="number" min="0" step="any" class="form-input inv-num' + (big ? '' : ' inv-num-sm') + '" data-inv-idx="' + i + '" data-field="' + field + '" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="' + (big ? '' : '0') + '"' + (extra || '') + '>';
-    html += '<div class="card inv-item-card inv-row" data-search="' + escapeAttr((item.itemName||'').toLowerCase()) + '" data-cat="' + escapeAttr(cat) + '">';
+    html += '<div class="card inv-item-card inv-row" data-search="' + escapeAttr((item.itemName||'').toLowerCase()) + '" data-cat="' + escapeAttr(grp) + '">';
     const head = '<div class="inv-row-name"><span class="inv-row-no">' + (item.seq || i + 1) + '.</span>' + escapeHtml(item.itemName) + '<div class="inv-row-meta">' + meta + '</div></div>';
     if (phase === 'Count In' || phase === 'Count Out') {
       const field = phase === 'Count In' ? 'countIn' : 'countOut';
@@ -22304,7 +22343,10 @@ function renderInvItems() {
         '<label class="inv-waste">− OUT ' + box('transferOut', false, ' data-ledger-qty="' + outQty + '" value="' + (outQty > 0 ? outQty : '') + '"') + '</label><span class="inv-cin">' + escapeHtml(unitWord.toLowerCase()) + '</span></div>';
     }
     html += '</div>';
+    (ivG[grp] = ivG[grp] || []).push(html.slice(ivStart)); html = html.slice(0, ivStart);
   });
+  html += IV_GROUPS.filter(g => ivG[g]).map(g => '<div class="iv-grp closed" data-grp="' + escapeAttr(g) + '"><div class="inv-cat-header" data-cat="' + escapeAttr(g) + '" role="button" tabindex="0" onclick="ivToggleGroup(this.parentNode.dataset.grp)"><span class="iv-gi"><span class="iv-gn">' + ivG[g].length + '</span></span><span class="iv-gt"><b>' + escapeHtml(g) + '</b><span class="iv-gs"></span></span><span class="iv-gc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></div>' + ivG[g].join('') + '</div>').join('');
+  state.ivOpenGrp = '__auto__';
   document.getElementById('inv-items-list').innerHTML = html;
   state.invBlankOnly = false; document.getElementById('inv-items-list').classList.remove('inv-blank-only');
   const search = document.getElementById('inv-search');
@@ -22358,12 +22400,57 @@ function invUpdateProgress() {
   ivDecorate(phase, sec, total, done);
 }
 
+
+// ── fix-181: Count screen sections (display only; saving and Yellow Dog order unchanged) ──
+const IV_GROUPS = ['Beer & seltzer', 'Soda & water', 'Food', 'Cups, BIB & CO2', 'Supplies', 'Add-ons (optional)'];
+function ivGroupOf(item) {
+  if (item.isAddon || item.is_addon) return 'Add-ons (optional)';
+  const x = String(item.itemName || '').toLowerCase();
+  if (/beer|seltzer|lager|\bale\b|\bipa\b|cider|claw|truly|wine|cocktail|liquor|vodka|tequila|whiskey|bourbon|\brum\b|margarita|mimosa|stout|19\.2\s*oz|devils halo/.test(x)) return 'Beer & seltzer';
+  if (/^bag\b|janitorial|glove|soap|napkin|towel|liner|foil|wrap|sanit|deposit|apron|hairnet|wipe/.test(x)) return 'Supplies';
+  if (/candy|cheese|chip|popcorn|peanut|pretzel|hot ?dog|sausage|brat|\bbun\b|nacho|ketchup|mustard|relish|jalape|pepper|pickle|onion|sno blast|ice cream|cookie|churro|pizza|chicken|tender|burger|fries|\bdog\b|m&m|mike and ike|skittles|sour patch|bread/.test(x)) return 'Food';
+  if (/\bcups?\b|\blids?\b|\bbib\b|co2|straw|bucket|tray|boat|souvenir|whirley|container/.test(x)) return 'Cups, BIB & CO2';
+  if (/soda|water|pepsi|\bdew\b|gatorade|\btea\b|juice|celsius|energy|bubly|starry|lemonade|coke|sprite|bottled|bottle|powerade|aquafina/.test(x)) return 'Soda & water';
+  const s = invSectionOf(item);
+  return s === 'SUPPLIES' ? 'Supplies' : s === 'NON-CHARGEABLES' ? 'Cups, BIB & CO2' : 'Food';
+}
+function ivGroupStats(phase) {
+  const field = phase === 'Count In' ? 'countIn' : phase === 'Count Out' ? 'countOut' : '';
+  return [...document.querySelectorAll('#inv-items-list .iv-grp')].map(el => {
+    let tt = 0, d = 0;
+    if (field) el.querySelectorAll('input[data-field="' + field + '"]').forEach(inp => { const it = (state.invItems || [])[+inp.dataset.invIdx]; if (!it || it.isAddon) return; tt++; const v = inp.value.trim(); if (v !== '' && !isNaN(Number(v)) && Number(v) >= 0) d++; });
+    return { el, g: el.dataset.grp, t: tt, d };
+  });
+}
+function ivPaintGroups(gs, phase) {
+  if (state.ivOpenGrp === '__auto__') { const f = gs.find(g => g.t && g.d < g.t) || gs[0]; state.ivOpenGrp = f ? f.g : null; }
+  gs.forEach(g => {
+    const s = g.el.querySelector('.iv-gs'), n = g.el.querySelector('.iv-gi'), done = g.t > 0 && g.d === g.t;
+    g.el.classList.toggle('done', done); g.el.classList.toggle('closed', g.g !== state.ivOpenGrp);
+    if (s) s.textContent = !g.t ? g.el.querySelectorAll('.inv-item-card').length + ' items' : done ? 'All ' + g.t + ' counted' : (g.t - g.d) + ' left of ' + g.t;
+    if (n) n.innerHTML = done ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : String(g.t || g.el.querySelectorAll('.inv-item-card').length);
+  });
+  if (phase === 'Count In' || phase === 'Count Out') document.querySelectorAll('#inv-items-list input[data-field="' + (phase === 'Count In' ? 'countIn' : 'countOut') + '"]').forEach(inp => {
+    const i = +inp.dataset.invIdx, it = (state.invItems || [])[i]; if (!it) return;
+    const card = inp.closest('.inv-item-card'), nm = card && card.querySelector('.inv-row-name'); if (!nm) return;
+    let ex = nm.querySelector('.iv-exp'); const v = inp.value.trim();
+    const known = phase === 'Count In' ? (it.expStart !== '' && it.expStart != null && !it._fromCountIn) : !!state._invExpOutMap;
+    if (!v || isNaN(Number(v)) || !known) { if (ex) ex.remove(); return; }
+    const e = invExpectedFor(i), diff = Math.round((Number(v) - e) * 100) / 100;
+    if (!ex) { ex = document.createElement('span'); ex.className = 'iv-exp'; nm.appendChild(ex); }
+    ex.className = 'iv-exp' + (diff === 0 ? ' ok' : ''); ex.textContent = diff === 0 ? 'Matches expected ' + e : 'Expected ' + e + ' · ' + (diff > 0 ? '+' : '') + diff + ' check';
+  });
+}
+function ivToggleGroup(g) { state.ivOpenGrp = state.ivOpenGrp === g ? null : g; ivPaintGroups(ivGroupStats(state.invPhase), state.invPhase); }
+function ivOpenGroupOf(el) { const g = el && el.closest('.iv-grp'); if (g && g.dataset.grp !== state.ivOpenGrp) { state.ivOpenGrp = g.dataset.grp; ivPaintGroups(ivGroupStats(state.invPhase), state.invPhase); } }
 // ── fix-179: Count screen look (mockup). Display only — reads what invUpdateProgress counted. ──
 function ivDecorate(phase, sec, total, done) {
   const title = document.getElementById('inv-title'); if (title) title.textContent = phase || 'Inventory count';
   const pill = document.getElementById('inv-hdr-count'); if (pill) pill.textContent = total ? done + ' / ' + total : '';
   const segs = document.getElementById('inv-segs');
-  if (segs) segs.innerHTML = sec ? ['CHARGEABLES', 'NON-CHARGEABLES', 'SUPPLIES'].filter(k => sec[k]).map(k => '<i title="' + k + '"><b style="width:' + Math.round(sec[k].d / sec[k].t * 100) + '%"></b></i>').join('') : '';
+  const gs = ivGroupStats(phase);
+  if (segs) segs.innerHTML = sec ? gs.filter(g => g.t).map(g => '<i title="' + escapeAttr(g.g) + '"><b style="width:' + Math.round(g.d / g.t * 100) + '%"></b></i>').join('') : '';
+  ivPaintGroups(gs, phase);
   const left = total - done, counting = (phase === 'Count In' || phase === 'Count Out') && total > 0;
   const bb = document.getElementById('inv-blank-btn');
   if (bb) { bb.hidden = !counting || (!left && !state.invBlankOnly); bb.classList.toggle('on', !!state.invBlankOnly); bb.textContent = state.invBlankOnly ? 'Show all' : 'Only blank'; }
@@ -22377,7 +22464,9 @@ function ivDecorate(phase, sec, total, done) {
 function invFocusNext(fromInp, blankOnly) {
   const all = [...document.querySelectorAll('#inv-items-list input.inv-num:not(.inv-num-sm)')].filter(x => x.offsetParent !== null);
   const rest = all.slice(all.indexOf(fromInp) + 1);
-  const nx = blankOnly ? (rest.find(x => x.value.trim() === '') || null) : rest[0];
+  let nx = blankOnly ? (rest.find(x => x.value.trim() === '') || null) : rest[0];
+  if (!nx) { const every = [...document.querySelectorAll('#inv-items-list input.inv-num:not(.inv-num-sm)')].filter(x => { const c = x.closest('.inv-item-card'); return c && c.style.display !== 'none'; });
+    const r2 = every.slice(every.indexOf(fromInp) + 1); nx = blankOnly ? (r2.find(x => x.value.trim() === '') || null) : (r2[0] || null); if (nx) ivOpenGroupOf(nx); }
   if (nx) { try { nx.focus({preventScroll:true}); nx.scrollIntoView({behavior:'smooth', block:'center'}); } catch (e) {} }
   else { try { document.activeElement && document.activeElement.blur(); } catch (e) {} }
 }
@@ -22469,9 +22558,8 @@ function invZrSync(inp) { const r = inp.closest('.inv-zr'); if (parseFloat(inp.v
 function invJumpNextBlank() {
   const field = state.invPhase === 'Count In' ? 'countIn' : 'countOut';
   const search = document.getElementById('inv-search'); if (search && search.value) { search.value = ''; filterInvItems(''); }
-  const i = (state.invItems || []).findIndex(function(it, k) { if (it.isAddon) return false; const inp = document.querySelector('#inv-items-list input[data-inv-idx="' + k + '"][data-field="' + field + '"]'); return inp && inp.value.trim() === ''; });
-  const inp = i >= 0 && document.querySelector('#inv-items-list input[data-inv-idx="' + i + '"][data-field="' + field + '"]');
-  if (inp) { try { inp.scrollIntoView({behavior:'smooth', block:'center'}); inp.focus(); } catch (e) {} }
+  const inp = [...document.querySelectorAll('#inv-items-list input[data-field="' + field + '"]')].find(x => { const it = (state.invItems || [])[+x.dataset.invIdx]; return it && !it.isAddon && x.value.trim() === ''; });
+  if (inp) { ivOpenGroupOf(inp); try { inp.scrollIntoView({behavior:'smooth', block:'center'}); inp.focus(); } catch (e) {} }
 }
 
 // Filters by hiding non-matching cards (display:none), never by removing them
@@ -22491,6 +22579,7 @@ function itemSearchMatch(text, q) {
 }
 function filterInvItems(term) {
   const q = (term || '').trim().toLowerCase();
+  { const l = document.getElementById('inv-items-list'); if (l) l.classList.toggle('iv-searching', !!q); }
   const cards = document.querySelectorAll('#inv-items-list .inv-item-card');
   const catVisible = {};
   let visibleCount = 0;

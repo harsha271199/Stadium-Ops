@@ -4,6 +4,17 @@ Builds are tagged in `index.html` as `BUILD_TAG` and shown on the login
 screen footer. Newest first. Dates are the build date, not necessarily
 the deploy date — always verify the tag on the live site after deploying.
 
+## 2026-11-28-fix-181 · quieter screens + Count sections like the mockup
+
+- **Quiet for now** (one switch, `UI_QUIET = true` in index.html): no "Add to Home Screen" banner, no automatic "Game-day alerts" or contacts pop-up after sign-in (the 🔔 button still opens alerts), and the floating chat/contacts button is hidden. Food team still has its own chat link. Set `UI_QUIET = false` to bring them all back.
+- **Report an app problem**: only "Something broke" and "Idea".
+- **Requests**: Stand Leads no longer see "My Stand · Requests today" (Open now shows the same list and opens it). Supervisors and multi-stand leads keep it (it has the All stands view).
+- **Home**: a small note "New look, still updating — some screens still have the old look" with a close button (stays closed on that phone).
+- **Count In / Transfer / Count Out — sections like the mockup** (look only): Beer & seltzer · Soda & water · Food · Cups, BIB & CO2 · Supplies (· Add-ons). One section open at a time, each says "4 left of 4" or "All 4 counted"; header bars follow the sections; keyboard Next and "Next blank" move into the next section by themselves; search and "Only blank" show matches from every section. Each line shows **"Expected 20 · −19 check"** or **"Matches expected 20"** as you type. Inside a section the items keep the sheet order and sheet number.
+- **What is saved and the Yellow Dog download / copy-paste order are unchanged** — they are built from the stand sheet's sort order, not from the screen. Tested: the same Count In typed on fix-180 and fix-181 saved identical counts.
+- Tested on the test project: pop-ups and chat button gone, problem kinds, lead Requests, Count sections (open/close, Next across sections, search, Only blank, expected line), Checks/Requests buttons, lead Start/break/back, sign-in (15), warehouse worker flow, golf carts and warehouse home pass; no page errors. (Test data was moved to 11/28 after the 6 AM roll-over.)
+- **Undo:** fix-180 zip.
+
 ## 2026-11-28-fix-180 · Food Safety Log + My Team = the approved mockup (look only)
 
 - **Food Safety** (`FoodSafety.dc.html`): mockup header, Sanitizer / Fridge / Cooking / Holding as pill tabs, a clean 150–400 ppm range bar. Each sanitizer reading card shows **In range / Too low / Too high / Not taken** and gets a **red border** when out of range; the corrective-action box shows when the reading is out of range (or already has text) and says it is required. Same fields, same Save buttons, same saved data.
