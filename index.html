@@ -2188,6 +2188,85 @@
   #screen-inventory #inv-next-fab.on{display:flex}
   [data-theme="dark"] #screen-inventory #inv-next-fab{background:#fff;color:#16181D}
   #screen-inventory .content > div[style*="height:76px"]{height:150px!important}
+
+  /* fix-180: shared sub-screen header for Food Safety + My Team */
+  :is(#screen-food-safety,#screen-my-team) .page-header{background:var(--bg-card);border-bottom:1px solid var(--border);padding:14px 16px;gap:12px;align-items:center}
+  :is(#screen-food-safety,#screen-my-team) .page-header .back-btn{width:44px;height:44px;min-width:44px;border-radius:12px;border:1px solid var(--border-strong);background:var(--bg-card);color:var(--text);display:flex;align-items:center;justify-content:center;font-size:0;padding:0}
+  :is(#screen-food-safety,#screen-my-team) .page-header .back-btn::after{content:none;display:none}
+  :is(#screen-food-safety,#screen-my-team) .page-header .back-btn svg{width:22px;height:22px}
+  :is(#screen-food-safety,#screen-my-team) .page-header > div:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column-reverse}
+  :is(#screen-food-safety,#screen-my-team) .page-title{font-size:22px;font-weight:800;line-height:1.15;color:var(--text)}
+  :is(#screen-food-safety,#screen-my-team) .page-sub{font-size:13px;font-weight:700;color:#C8102E;margin:0 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  [data-theme="dark"] :is(#screen-food-safety,#screen-my-team) .page-sub{color:#FF8A9A}
+  :is(#screen-food-safety,#screen-my-team) .content{padding:16px;max-width:720px;margin:0 auto;width:100%;box-sizing:border-box}
+  /* Food Safety */
+  #screen-food-safety .fs-tab-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;border:0;margin:0 0 14px;overflow:visible}
+  #screen-food-safety .fs-tab{border:1px solid var(--border-strong);border-radius:12px;background:var(--bg-card);color:var(--text);font-size:14px;font-weight:800;text-align:center;padding:0 4px;min-height:44px;display:flex;align-items:center;justify-content:center;margin:0}
+  #screen-food-safety .fs-tab.active{background:#16181D;border-color:#16181D;color:#fff}
+  [data-theme="dark"] #screen-food-safety .fs-tab.active{background:#fff;border-color:#fff;color:#16181D}
+  #screen-food-safety .ppm-chart{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px}
+  #screen-food-safety .ppm-chart > div:first-child{font-size:16px!important;font-weight:800!important}
+  #screen-food-safety .ppm-bar{height:12px;border-radius:99px;background:linear-gradient(to right,#F6CDD3 0%,#F6CDD3 25%,#BFE3CB 25%,#BFE3CB 66.7%,#F6CDD3 66.7%,#F6CDD3 100%)}
+  #screen-food-safety .ppm-needle{top:-4px!important;bottom:-4px!important;width:4px!important;border-radius:2px}
+  #screen-food-safety .fs-legend{display:none!important}
+  #screen-food-safety #ppm-status{font-size:14px!important;margin-top:8px!important}
+  #screen-food-safety .fs-intro{display:none}
+  #screen-food-safety .fs-unit-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px}
+  #screen-food-safety .fs-unit-card.fs-bad{border:2px solid #C8102E;padding:15px}
+  #screen-food-safety .fs-unit-name{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:16px;font-weight:800;margin-bottom:12px}
+  #screen-food-safety .fs-chip{font-size:13px;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--bg-elevated);color:var(--text-2);white-space:nowrap}
+  #screen-food-safety .fs-chip.ok{background:#E7F6EC;color:#15803D}
+  #screen-food-safety .fs-chip.bad{background:#FDECEF;color:#9B0C24}
+  [data-theme="dark"] #screen-food-safety .fs-chip.ok{background:rgba(22,163,74,.2);color:#6EE7A0}
+  [data-theme="dark"] #screen-food-safety .fs-chip.bad{background:rgba(200,16,46,.2);color:#FF8A9A}
+  #screen-food-safety .fs-label{font-size:13px;font-weight:700;text-transform:none;letter-spacing:0;color:var(--text-2);margin-bottom:6px}
+  #screen-food-safety .fs-row{gap:10px}
+  #screen-food-safety .fs-unit-card .form-input,#screen-food-safety .fs-temp-input{min-height:50px;border-radius:12px;font-size:17px!important;font-weight:600;text-align:left;padding:0 14px;box-sizing:border-box}
+  #screen-food-safety .fs-ca{margin-top:10px}
+  #screen-food-safety .fs-ca .fs-label{color:#9B0C24}
+  #screen-food-safety .fs-unit-card.fs-ca-hide .fs-ca{display:none}
+  #screen-food-safety .fs-add-btn{border-radius:14px;min-height:52px;font-weight:800}
+  #screen-food-safety .btn-primary{min-height:54px;border-radius:14px;font-size:17px;font-weight:800;box-shadow:none}
+  /* My Team */
+  #screen-my-team .mt-refresh{width:44px;height:44px;min-width:44px;border-radius:12px;border:1px solid var(--border-strong);background:var(--bg-card);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;margin-left:auto}
+  #screen-my-team #my-team-progress{display:none!important}
+  #screen-my-team #my-team-stand-select{min-height:48px;border-radius:12px;font-size:16px;font-weight:700}
+  #screen-my-team #my-team-search{min-height:48px;border-radius:12px;font-size:16px;margin-bottom:10px!important}
+  #screen-my-team #my-team-filters{display:flex;flex-wrap:wrap;gap:8px}
+  #screen-my-team #my-team-filters .chip{margin:0;min-height:40px;border-radius:99px;border:1px solid var(--border-strong);background:var(--bg-card);color:var(--text);font-size:14px;font-weight:800;padding:0 14px}
+  #screen-my-team #my-team-filters .chip.selected{background:#16181D;border-color:#16181D;color:#fff}
+  [data-theme="dark"] #screen-my-team #my-team-filters .chip.selected{background:#fff;border-color:#fff;color:#16181D}
+  #screen-my-team .bc-stats-bar{display:none}
+  #screen-my-team .leadership-team-toolbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg-card);border-top:1px solid var(--border);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:block;margin:0}
+  #screen-my-team .leadership-team-toolbar .btn-ghost{display:none}
+  #screen-my-team .leadership-team-toolbar .btn-primary{width:100%;max-width:688px;display:flex;margin:0 auto;min-height:54px;border-radius:14px;font-size:17px;font-weight:800;box-shadow:none;align-items:center;justify-content:center}
+  #screen-my-team #my-team-list{padding-bottom:90px}
+  body:has(#screen-my-team.active) .float-contact{bottom:calc(92px + env(safe-area-inset-bottom))!important}
+  body:has(#screen-my-team.active) #conn-indicator{top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 96px)!important;left:12px!important;right:auto!important}
+  #screen-my-team .prem-loc-group{border:0;background:none;padding:0}
+  #screen-my-team .mt-card{border:1px solid var(--border)!important;border-radius:16px;padding:0;box-shadow:none;margin:0 0 10px;overflow:hidden}
+  #screen-my-team .mt-top{padding:12px 14px;cursor:pointer;min-height:48px}
+  #screen-my-team .mt-av{width:44px;height:44px;flex:0 0 44px;font-size:15px;font-weight:800;background:#E7F6EC!important;color:#15803D}
+  #screen-my-team .st-break .mt-av{background:#E6EDFB!important;color:#163E91}
+  #screen-my-team .st-scheduled .mt-av{background:#FEF3C7!important;color:#8A4205}
+  #screen-my-team .st-absent .mt-av{background:#FDECEF!important;color:#9B0C24}
+  #screen-my-team .st-left .mt-av{background:var(--bg-elevated)!important;color:var(--text-2)}
+  #screen-my-team .mt-name{font-size:17px;font-weight:800}
+  #screen-my-team .mt-sub{display:flex;align-items:center;gap:8px;margin-top:4px;flex-wrap:wrap}
+  #screen-my-team .mt-sub .mt-pill{font-size:12px;font-weight:800;border-radius:6px;padding:2px 8px}
+  #screen-my-team .mt-sub .mt-meta{font-size:13px;color:var(--text-2);margin:0}
+  #screen-my-team .mt-chev{margin-left:auto;color:var(--text-2);transition:transform .2s;flex:none}
+  #screen-my-team .mt-card.open .mt-chev{transform:rotate(180deg)}
+  #screen-my-team .mt-more{display:none;border-top:1px solid var(--border);padding:12px 14px}
+  #screen-my-team .mt-card.open .mt-more{display:block}
+  #screen-my-team .mt-more .mt-times{margin:0 0 10px}
+  #screen-my-team .mt-more .mt-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+  #screen-my-team .mt-more .mt-btn{height:auto;min-height:48px;border-radius:12px;justify-content:center;font-size:15px;font-weight:800;flex:none;width:100%;margin:0;white-space:normal;text-align:center;line-height:1.2}
+  #screen-my-team .mt-more .mt-btn.neg{background:#FDECEF;border-color:#F6CDD3;color:#9B0C24}
+  [data-theme="dark"] #screen-my-team .mt-more .mt-btn.neg{background:rgba(200,16,46,.18);color:#FF8A9A}
+  #screen-my-team .mt-more > div[style*="padding:0 12px"]{padding:10px 0 0!important}
+  #screen-my-team .mt-more [id^="fb-form-"]{padding:10px 0 0!important;border:0!important}
+  #screen-my-team .mt-ro{font-size:13px;color:var(--text-2);font-weight:700}
 </style>
 </head>
 <body>
@@ -2825,20 +2904,20 @@
 <!-- ============ FOOD SAFETY LOG ============ -->
 <div class="screen" id="screen-food-safety">
   <div class="page-header">
-    <div class="back-btn" role="button" tabindex="0" aria-label="Back" onclick="exitFoodSafety()">←</div>
-    <div><div class="page-title">🌡️ Food Safety Log</div><div class="page-sub" id="fs-sub">—</div></div>
+    <div class="back-btn" role="button" tabindex="0" aria-label="Back" onclick="exitFoodSafety()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></div>
+    <div><div class="page-title">Food Safety Log</div><div class="page-sub" id="fs-sub">—</div></div>
   </div>
   <div class="content">
     <div class="fs-tab-bar">
-      <div class="fs-tab active" onclick="fsTab(this,'sanitizer')">🧴 Sanitizer</div>
-      <div class="fs-tab" onclick="fsTab(this,'temps')">❄️ Fridge/Freezer</div>
-      <div class="fs-tab" onclick="fsTab(this,'cooking')">🍗 Cooking</div>
-      <div class="fs-tab" onclick="fsTab(this,'holding')">🥡 Holding</div>
+      <div class="fs-tab active" onclick="fsTab(this,'sanitizer')">Sanitizer</div>
+      <div class="fs-tab" onclick="fsTab(this,'temps')">Fridge</div>
+      <div class="fs-tab" onclick="fsTab(this,'cooking')">Cooking</div>
+      <div class="fs-tab" onclick="fsTab(this,'holding')">Holding</div>
     </div>
     <!-- TAB 1: SANITIZER CONCENTRATION LOG -->
     <div class="fs-section active" id="fs-sanitizer">
       <div class="ppm-chart">
-        <div style="font-size:13px;font-weight:700;margin-bottom:6px">Sanitizer Concentration Chart</div>
+        <div style="font-size:13px;font-weight:700;margin-bottom:6px">Sanitizer concentration</div>
         <div style="font-size:12px;color:var(--text-2);margin-bottom:10px">Target: <b>150–400 ppm</b> · Test with QT-40 strips at <b>65–85°F</b></div>
         <div class="ppm-scale-wrap">
           <div class="ppm-bar">
@@ -2847,7 +2926,7 @@
           <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:10px;font-weight:600;color:var(--text-2)">
             <span>0</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span><span>600</span>
           </div>
-          <div style="display:flex;margin-top:2px;font-size:10px">
+          <div class="fs-legend" style="display:flex;margin-top:2px;font-size:10px">
             <span style="flex:0 0 25%;text-align:center;color:#DC2626">❌ Below 150 — too low</span>
             <span style="flex:0 0 41.7%;text-align:center;color:#00A651">✅ 150–400</span>
             <span style="flex:1;text-align:center;color:#DC2626">❌ High</span>
@@ -2856,31 +2935,31 @@
         <div id="ppm-status" style="text-align:center;font-size:13px;font-weight:700;margin-top:4px;color:var(--text-2)">Enter a reading to check</div>
       </div>
 
-      <div style="font-size:13px;font-weight:700;margin-bottom:10px">Three readings per game day:</div>
+      <div class="fs-intro" style="font-size:13px;font-weight:700;margin-bottom:10px">Three readings per game day:</div>
       <div id="sanitizer-readings">
-        <div class="fs-unit-card">
-          <div class="fs-unit-name">🌅 Set Up (before opening)</div>
+        <div class="fs-unit-card fs-ca-hide" id="san-setup-card">
+          <div class="fs-unit-name"><span>Set up · before opening</span><span class="fs-chip" id="san-setup-chip">Not taken</span></div>
           <div class="fs-row">
             <div><div class="fs-label">Time</div><input class="form-input" type="time" id="san-setup-time"></div>
-            <div><div class="fs-label">Concentration (ppm)</div><input class="fs-temp-input" type="number" id="san-setup-ppm" placeholder="—" oninput="updatePpmChart('setup')" style="font-size:16px"></div>
+            <div><div class="fs-label">Concentration (ppm)</div><input class="fs-temp-input" type="number" id="san-setup-ppm" placeholder="e.g. 200" oninput="updatePpmChart('setup')" style="font-size:16px"></div>
           </div>
-          <div><div class="fs-label">Corrective Action (if needed)</div><input class="form-input" type="text" id="san-setup-ca" placeholder="e.g. Replaced sanitizer solution"></div>
+          <div class="fs-ca"><div class="fs-label">Corrective action (required when out of range)</div><input class="form-input" type="text" id="san-setup-ca" oninput="fsCardMark('setup')" placeholder="e.g. Replaced sanitizer solution"></div>
         </div>
-        <div class="fs-unit-card">
-          <div class="fs-unit-name">☀️ Mid-day (halftime)</div>
+        <div class="fs-unit-card fs-ca-hide" id="san-mid-card">
+          <div class="fs-unit-name"><span>Mid-day · halftime</span><span class="fs-chip" id="san-mid-chip">Not taken</span></div>
           <div class="fs-row">
             <div><div class="fs-label">Time</div><input class="form-input" type="time" id="san-mid-time"></div>
-            <div><div class="fs-label">Concentration (ppm)</div><input class="fs-temp-input" type="number" id="san-mid-ppm" placeholder="—" oninput="updatePpmChart('mid')" style="font-size:16px"></div>
+            <div><div class="fs-label">Concentration (ppm)</div><input class="fs-temp-input" type="number" id="san-mid-ppm" placeholder="e.g. 200" oninput="updatePpmChart('mid')" style="font-size:16px"></div>
           </div>
-          <div><div class="fs-label">Corrective Action (if needed)</div><input class="form-input" type="text" id="san-mid-ca" placeholder="e.g. Replaced sanitizer solution"></div>
+          <div class="fs-ca"><div class="fs-label">Corrective action (required when out of range)</div><input class="form-input" type="text" id="san-mid-ca" oninput="fsCardMark('mid')" placeholder="e.g. Replaced sanitizer solution"></div>
         </div>
-        <div class="fs-unit-card">
-          <div class="fs-unit-name">🌙 Close (end of game)</div>
+        <div class="fs-unit-card fs-ca-hide" id="san-close-card">
+          <div class="fs-unit-name"><span>Close · end of game</span><span class="fs-chip" id="san-close-chip">Not taken</span></div>
           <div class="fs-row">
             <div><div class="fs-label">Time</div><input class="form-input" type="time" id="san-close-time"></div>
-            <div><div class="fs-label">Concentration (ppm)</div><input class="fs-temp-input" type="number" id="san-close-ppm" placeholder="—" oninput="updatePpmChart('close')" style="font-size:16px"></div>
+            <div><div class="fs-label">Concentration (ppm)</div><input class="fs-temp-input" type="number" id="san-close-ppm" placeholder="e.g. 200" oninput="updatePpmChart('close')" style="font-size:16px"></div>
           </div>
-          <div><div class="fs-label">Corrective Action (if needed)</div><input class="form-input" type="text" id="san-close-ca" placeholder="e.g. Replaced sanitizer solution"></div>
+          <div class="fs-ca"><div class="fs-label">Corrective action (required when out of range)</div><input class="form-input" type="text" id="san-close-ca" oninput="fsCardMark('close')" placeholder="e.g. Replaced sanitizer solution"></div>
         </div>
       </div>
       <button class="btn btn-primary" onclick="saveFsSection('sanitizer')">Save sanitizer log →</button>
@@ -3417,8 +3496,9 @@
 <!-- ============ MY TEAM (stand lead / supervisor / manager view) ============ -->
 <div class="screen" id="screen-my-team">
   <div class="page-header">
-    <div class="back-btn" role="button" tabindex="0" aria-label="Back" onclick="reqScreenBack()">←</div>
-    <div><div class="page-title">Team</div><div class="page-sub" id="my-team-sub">—</div></div>
+    <div class="back-btn" role="button" tabindex="0" aria-label="Back" onclick="reqScreenBack()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></div>
+    <div><div class="page-title">My Team</div><div class="page-sub" id="my-team-sub">—</div></div>
+    <button type="button" class="mt-refresh" aria-label="Refresh team" onclick="leadershipRefreshCurrentTeam()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button>
   </div>
   <div class="content">
     <div id="my-team-stand-picker" style="display:none;margin-bottom:10px">
@@ -3427,7 +3507,7 @@
       <div id="my-team-stand-help" style="font-size:11px;color:var(--text-2);margin-top:6px;display:none">Supervisor access · switch between any stand without leaving My Team.</div>
     </div>
     <div id="my-team-progress" class="prem-progress" style="display:none"><div id="my-team-progress-bar" class="prem-progress-bar" style="width:0%"></div></div>
-    <input class="form-input" type="text" id="my-team-search" placeholder="🔍 Find a person…" oninput="renderMyTeamList()" style="margin:0 0 8px;display:none">
+    <input class="form-input" type="text" id="my-team-search" placeholder="Find a person" oninput="renderMyTeamList()" style="margin:0 0 8px;display:none">
     <div class="chip-row" id="my-team-filters" style="margin-bottom:10px;display:none">
       <button class="chip selected" data-f="all" onclick="myTeamSetFilter('all',this)">All</button>
       <button class="chip" data-f="working" onclick="myTeamSetFilter('working',this)">Working</button>
@@ -5186,7 +5266,7 @@
     Date.prototype[fn]=function(loc,opt){opt=Object.assign({timeZone:'America/Phoenix'},opt||{});return orig.call(this,loc,opt);};
   });
 })();
-const BUILD_TAG = '2026-11-28-fix-179';
+const BUILD_TAG = '2026-11-28-fix-180';
 const state = {
   user: null,
   attendance: 'not_started',
@@ -12366,6 +12446,31 @@ function renderMyTeamList() {
     ? '<div class="prem-loc-group open">' + rowsHtml + '</div>'
     : '<div style="font-size:11px;color:var(--text-3);padding:10px 0">No one matches — clear the search or filter.</div>';
   c.innerHTML = html;
+  mtDecorate({all: visibleTeam.length, working: active.length, break: onBreak.length, pending: pending.length, absent: absent.length});
+}
+// fix-180: My Team look (mockup). Moves the SAME buttons into a row that opens on tap.
+function mtDecorate(counts) {
+  const lbl = {all: 'All', working: 'Working', break: 'On break', pending: 'Not arrived', absent: 'Absent'};
+  document.querySelectorAll('#my-team-filters .chip').forEach(ch => { const f = ch.dataset.f; if (lbl[f]) ch.textContent = lbl[f] + ' ' + (counts[f] || 0); });
+  state._mtOpen = state._mtOpen || {};
+  const tm = x => x ? new Date(x).toLocaleTimeString('en-US', {hour: 'numeric', minute: '2-digit'}) : '';
+  document.querySelectorAll('#my-team-list .mt-card').forEach(card => {
+    const i = +String(card.id).replace('my-team-row-', ''), w = (state._team || [])[i]; if (!w) return;
+    const top = card.querySelector('.mt-top'), info = card.querySelector('.mt-info'), pill = card.querySelector('.mt-pill'), meta = card.querySelector('.mt-meta');
+    if (info && pill && meta) { const sub = document.createElement('div'); sub.className = 'mt-sub'; sub.appendChild(pill); sub.appendChild(meta); info.appendChild(sub);
+      const role = String(w.role || '').replace(/^Concession\s+/i, '').replace(/^Student Worker.*$/i, 'Student');
+      meta.textContent = role + (w.inAt ? ' · since ' + tm(w.inAt) : w.isNpo ? ' · NPO roster' : (w.startTime ? ' · ' + w.startTime + '–' + (w.endTime || '') : '')); }
+    const more = document.createElement('div'); more.className = 'mt-more';
+    [card.querySelector('.mt-times'), card.querySelector('.mt-acts')].forEach(x => { if (x) more.appendChild(x); });
+    let n = card.nextElementSibling;
+    while (n && !n.classList.contains('mt-card')) { const nx = n.nextElementSibling; if (/View only/.test(n.textContent) && !n.id) n.classList.add('mt-ro'); more.appendChild(n); n = nx; }
+    if (!more.children.length) return;
+    card.appendChild(more);
+    if (top) { top.insertAdjacentHTML('beforeend', '<span class="mt-chev"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\"/></svg></span>');
+      top.setAttribute('role', 'button'); top.setAttribute('aria-expanded', state._mtOpen[w.empId || w.name] ? 'true' : 'false');
+      top.onclick = () => { const k = w.empId || w.name, o = !card.classList.contains('open'); card.classList.toggle('open', o); state._mtOpen[k] = o; top.setAttribute('aria-expanded', o ? 'true' : 'false'); }; }
+    if (state._mtOpen[w.empId || w.name]) card.classList.add('open');
+  });
 }
 function myTeamSetFilter(f, btn) {
   state._myTeamFilter = f;
@@ -12657,6 +12762,7 @@ async function teamBreakEnd(i) {
 
 // ---- Lead/Supervisor/Manager: feedback on a worker ----
 function toggleFb(i) {
+  { const r = document.getElementById('my-team-row-' + i); if (r) r.classList.add('open'); }
   const f = document.getElementById('fb-form-' + i);
   const open = f.style.display === 'none';
   // close any other open form
@@ -17853,6 +17959,18 @@ function updatePpmChart(slot) {
     if (input) { input.className = 'fs-temp-input'; }
     if (status) { status.textContent = 'Enter a reading to check'; status.style.color = 'var(--text-2)'; }
   }
+  fsCardMark(slot);
+}
+// fix-180: reading card chip + red border (display only, same range as the chart above)
+function fsCardMark(slot) {
+  const inp = document.getElementById('san-' + slot + '-ppm'), card = document.getElementById('san-' + slot + '-card'), chip = document.getElementById('san-' + slot + '-chip');
+  if (!inp || !card || !chip) return;
+  const raw = String(inp.value || '').trim(), ppm = parseFloat(raw), ca = document.getElementById('san-' + slot + '-ca');
+  const has = raw !== '' && !isNaN(ppm), ok = has && ppm >= 150 && ppm <= 400;
+  chip.textContent = !has ? 'Not taken' : ok ? 'In range' : ppm < 150 ? 'Too low' : 'Too high';
+  chip.className = 'fs-chip' + (!has ? '' : ok ? ' ok' : ' bad');
+  card.classList.toggle('fs-bad', has && !ok);
+  card.classList.toggle('fs-ca-hide', !(has && !ok) && !(ca && ca.value.trim()));
 }
 
 function restoreSanitizerData() {

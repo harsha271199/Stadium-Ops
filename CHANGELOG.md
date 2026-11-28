@@ -4,6 +4,13 @@ Builds are tagged in `index.html` as `BUILD_TAG` and shown on the login
 screen footer. Newest first. Dates are the build date, not necessarily
 the deploy date — always verify the tag on the live site after deploying.
 
+## 2026-11-28-fix-180 · Food Safety Log + My Team = the approved mockup (look only)
+
+- **Food Safety** (`FoodSafety.dc.html`): mockup header, Sanitizer / Fridge / Cooking / Holding as pill tabs, a clean 150–400 ppm range bar. Each sanitizer reading card shows **In range / Too low / Too high / Not taken** and gets a **red border** when out of range; the corrective-action box shows when the reading is out of range (or already has text) and says it is required. Same fields, same Save buttons, same saved data.
+- **My Team** (`Team.dc.html`): mockup header with a **refresh** button, filter chips with counts (**All 3 · Working 1 · Not arrived 2…**), one compact row per person (initials, name, status, "Student · since 4:58 PM") that **opens on tap** to show the **same** buttons as before (Check in / Absent / Break / Check out / Move / Feedback / stand access). Rows stay open across the auto-refresh; Feedback opens its row. **Add worker** is pinned at the bottom. Who-can-do-what rules are untouched.
+- Tested on the test project: the same sanitizer log saved on fix-179 and fix-180 is **identical**; reopening restores readings and chips; the same team check-in gives the same buttons and status on both builds; Checks/Requests buttons, Count screen, lead Start/break/back, sign-in (15), warehouse, golf cart and warehouse home tests pass; no page errors.
+- **Undo:** fix-179 zip.
+
 ## 2026-11-28-fix-179 · Count In / Transfer / Count Out = the approved mockup (look only)
 
 - **Look only** (`Count.dc.html`). Counting, the phone draft, the zero check, submit, carry-forward and the Yellow Dog order are **unchanged** (same boxes, ids and functions).
