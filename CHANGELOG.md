@@ -4,6 +4,13 @@ Builds are tagged in `index.html` as `BUILD_TAG` and shown on the login
 screen footer. Newest first. Dates are the build date, not necessarily
 the deploy date — always verify the tag on the live site after deploying.
 
+## 2026-11-28-fix-178 · Checks + Requests screens = the approved mockup (UI redesign step 3b, part 1)
+
+- **Checks** (`Checks.dc.html`): new header (back square, stand name in red, title), **Tonight's progress** card with a green bar ("2 of 5 done"), one flat list with line icons and a status chip on every row: **Done** (green, "Done 4:41 PM by Maharshi"), **Do now** (red border on the next step), **Add** (Transfers / Wastage, only if needed), **Not yet**. Same buttons and functions (`goChecklist`, `checksOpenInv`, `goWastage`); the supervisor stand picker still works.
+- **Requests** (`Requests.dc.html`): red **My Stand Order** card with **Stock / Food / IT-Fix** shortcuts (open the same order screen, scrolled to that section), a live **Open now** card for stand leads and supervisors (oldest first, Sent → On the way / Being made → Delivered bar, red when waiting 15+ min, "Show N more open"), and a **Done today** line. Both read the same data as the full Requests list; tapping opens that list. All other buttons kept, with line icons. Workers' Requests menu: same buttons as before (no Open now card).
+- Tested on the test project: every Checks and Requests button opens the same screen as fix-177 for lead, supervisor and worker; status chips and progress checked for not-started, part-done and all-done; shortcuts land on the right section; sign-in (15), warehouse worker flow, golf carts, warehouse home and lead home tests pass; no page errors; light and dark mode checked.
+- **Undo:** fix-177 zip.
+
 ## 2026-11-28-fix-177 · stand lead + supervisor home = the approved mockup (UI redesign step 3a)
 
 - **Stand lead and supervisor home** now follow the approved mockup:
