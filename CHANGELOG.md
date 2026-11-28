@@ -4,6 +4,15 @@ Builds are tagged in `index.html` as `BUILD_TAG` and shown on the login
 screen footer. Newest first. Dates are the build date, not necessarily
 the deploy date — always verify the tag on the live site after deploying.
 
+## 2026-11-28-fix-179 · Count In / Transfer / Count Out = the approved mockup (look only)
+
+- **Look only** (`Count.dc.html`). Counting, the phone draft, the zero check, submit, carry-forward and the Yellow Dog order are **unchanged** (same boxes, ids and functions).
+- Green header: stand name, the phase as the title (Count In / Transfer / Count Out), an **"x / y"** counter, the three phases as tabs, and one bar per section (Chargeables / Non-chargeables / Supplies) that fills as you count.
+- Search ("Find: coors 24, cl 24, gloves") with an **Only blank** button; section headers say "6 / 9" or "All 9 counted"; bigger count boxes that turn green when filled; amber "Exp start" line; floating **Next blank** button.
+- Bottom bar: "Saved on this phone as you type · safe to close" (true: the app already saves a draft every time you type), the button says **"10 left to count"** until everything has a number, then **Submit Count In ✓**; "The download / report is in Yellow Dog sheet order." The Online pill moves to the bottom-left on this screen so it doesn't cover the counter.
+- Tested on the test project with a copy of a real stand sheet: the same Count In typed on fix-178 and fix-179 saved **identical** counts (16 items); Only blank, Next blank, phase tabs and the counter checked; Checks/Requests buttons, lead Start/break/back, sign-in (15), warehouse, golf cart and warehouse home tests pass; no page errors.
+- **Undo:** fix-178 zip.
+
 ## 2026-11-28-fix-178 · Checks + Requests screens = the approved mockup (UI redesign step 3b, part 1)
 
 - **Checks** (`Checks.dc.html`): new header (back square, stand name in red, title), **Tonight's progress** card with a green bar ("2 of 5 done"), one flat list with line icons and a status chip on every row: **Done** (green, "Done 4:41 PM by Maharshi"), **Do now** (red border on the next step), **Add** (Transfers / Wastage, only if needed), **Not yet**. Same buttons and functions (`goChecklist`, `checksOpenInv`, `goWastage`); the supervisor stand picker still works.
