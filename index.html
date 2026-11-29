@@ -2340,6 +2340,58 @@
   .contact-popup-item .cp-role{font-size:12px;font-weight:700;letter-spacing:.03em;color:var(--text-2)}
   .contact-popup-item .cp-phone{font-size:14px;color:var(--text-2)}
   .contact-popup-item .cp-call{background:var(--bg-card)!important;color:#C8102E!important;border:2px solid #C8102E!important;border-radius:999px!important;min-height:44px;padding:0 16px!important;font-weight:800;box-shadow:none!important}
+
+  /* fix-183: Manager / Support / Admin home = mockup */
+  #screen-bedcheck:has(#mgr-simple-shell:not([style*="none"])) .brand-header{display:none}
+  #mg-top{display:none;align-items:center;justify-content:space-between;gap:12px;padding:calc(env(safe-area-inset-top) + 14px) 16px 14px;background:var(--bg-card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:40}
+  #screen-bedcheck:has(#mgr-simple-shell:not([style*="none"])) #mg-top{display:flex}
+  #mg-top .mg-brand{font-size:18px;font-weight:800;color:var(--text);white-space:nowrap}
+  #mg-top .mg-brand b{color:#C8102E}#mg-top .mg-brand span{font-size:14px;font-weight:700;color:#C8102E}
+  #mg-top .mg-sub{display:block;font-size:12px;font-weight:600;color:var(--text-2);margin-top:2px}
+  #mg-top .mg-acts{display:flex;gap:8px}
+  #mg-top .mg-ib{width:44px;height:44px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  body:has(#screen-bedcheck.active #mgr-simple-shell:not([style*="none"])) #conn-indicator{top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 14px)!important;left:12px!important;right:auto!important}
+  #screen-bedcheck:has(#mgr-simple-shell:not([style*="none"])) .content{max-width:760px;margin:0 auto;width:100%;padding:14px 16px 90px;box-sizing:border-box}
+  #mgr-simple-shell .gameday-banner{background:#7A0F22;border:0;border-radius:18px;padding:14px 16px;color:#fff}
+  #mgr-simple-shell .gameday-banner > div{gap:12px}
+  #mgr-simple-shell .mg-gd-ic{width:44px;height:44px;min-width:44px;border-radius:12px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center}
+  #mgr-simple-shell .mg-gd-det{background:#FFC72C;color:#16181D;border-radius:12px;font-size:15px;font-weight:800;padding:12px 14px;white-space:nowrap}
+  #mgr-simple-shell .stand-card{border-radius:16px;padding:16px;box-shadow:none}
+  #mgr-simple-shell .stand-card::before{display:none}
+  #mgr-simple-shell .stand-card .full-name{font-size:20px;font-weight:800;margin-bottom:8px}
+  #mgr-simple-shell .role-badge{font-size:12px;font-weight:800;text-transform:none;letter-spacing:0;border-radius:999px;padding:5px 10px;background:#FDECEE;color:#8E0E22}
+  [data-theme="dark"] #mgr-simple-shell .role-badge{background:rgba(200,16,46,.2);color:#FFB3BE}
+  #mgr-simple-shell .working-stand-control{border-radius:12px;margin-top:12px}
+  #mgr-simple-shell .working-stand-control .ws-label{text-transform:none;letter-spacing:0;font-size:13px;font-weight:700}
+  #mgr-simple-shell .working-stand-control select{min-height:48px;font-size:16px;font-weight:700;border-radius:12px}
+  #mgr-simple-shell #mgr-simple-feedback-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:12px 14px;min-height:64px;color:var(--text);margin:12px 0}
+  #mgr-simple-shell .mg-fb-ic{width:44px;height:44px;min-width:44px;border-radius:12px;background:#F1E8FB;color:#5B2B8C;display:flex;align-items:center;justify-content:center}
+  [data-theme="dark"] #mgr-simple-shell .mg-fb-ic{background:rgba(147,51,234,.2);color:#D8B4FE}
+  #mgr-simple-shell #mgr-simple-feedback-btn b{display:block;font-size:16px;font-weight:800}
+  #mgr-simple-shell #mgr-simple-feedback-btn small{font-size:13px;color:var(--text-2)}
+  #mgr-simple-shell #mgr-simple-feedback-btn .mg-arrow{margin-left:auto;color:var(--text-2)}
+  #mgr-simple-shell .action-tiles{gap:10px}
+  #mgr-simple-shell .action-tile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px;min-height:150px;text-align:left;border-radius:16px;box-shadow:none;background:var(--bg-card)!important;border:1px solid var(--border)!important;color:var(--text)!important;position:relative}
+  #mgr-simple-shell .action-tile .tile-label{font-size:17px;font-weight:800;color:var(--text)!important}
+  #mgr-simple-shell .action-tile .tile-sub{font-size:13px;line-height:1.35;color:var(--text-2)!important;margin:0}
+  #mgr-simple-shell .action-tile .tile-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:0;margin:0}
+  #mgr-simple-shell .mg-ic-checks{background:#E8F5EC;color:#166534}#mgr-simple-shell .mg-ic-req{background:#FDECEE;color:#C8102E}
+  #mgr-simple-shell .mg-ic-food{background:#FDF1E3;color:#8A4205}#mgr-simple-shell .mg-ic-team{background:#E6EDFB;color:#163E91}
+  [data-theme="dark"] #mgr-simple-shell .mg-ic-checks{background:rgba(22,163,74,.18);color:#7EE2A0}[data-theme="dark"] #mgr-simple-shell .mg-ic-req{background:rgba(200,16,46,.2);color:#FF8A9C}
+  [data-theme="dark"] #mgr-simple-shell .mg-ic-food{background:rgba(217,119,6,.18);color:#F7C58A}[data-theme="dark"] #mgr-simple-shell .mg-ic-team{background:rgba(59,130,246,.18);color:#9DB8FF}
+  #mgr-simple-shell .tile-badge{position:static!important;align-self:flex-start;background:#FDECEE!important;color:#9B0C24!important;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;margin-top:auto}
+  #mgr-simple-shell .tile-badge::after{content:' open'}
+  #mgr-simple-shell .section-title{font-size:13px;font-weight:800;color:var(--text-2);letter-spacing:.02em;text-transform:none;margin:18px 2px 8px}
+  #mgr-simple-shell .big-action{display:flex;align-items:center;gap:12px;border-radius:16px;border:1px solid var(--border)!important;border-left:1px solid var(--border)!important;min-height:68px;padding:12px 14px;background:var(--bg-card);box-shadow:none;width:100%;margin:0 0 10px}
+  #mgr-simple-shell .big-action .icon{width:40px;height:40px;min-width:40px;border-radius:12px;background:#E6EDFB;color:#163E91;display:flex;align-items:center;justify-content:center;font-size:0}
+  [data-theme="dark"] #mgr-simple-shell .big-action .icon{background:rgba(59,130,246,.18);color:#9DB8FF}
+  #mgr-simple-shell .big-action .text>div:first-child{font-size:16px;font-weight:800}
+  #mgr-simple-shell .big-action .text .sub{font-size:13px;color:var(--text-2)}
+  #mgr-simple-shell #mgr-tools-toggle .icon{background:#FFF4D6;color:#8A5A00}
+  [data-theme="dark"] #mgr-simple-shell #mgr-tools-toggle .icon{background:rgba(245,158,11,.18);color:#F7C58A}
+  #mgr-simple-shell #mgr-tools-chevron{font-size:0!important;display:flex;color:var(--text-2)}
+  #mgr-simple-shell .mgr-tools-grid .big-action .icon{background:var(--bg-elevated);color:var(--text)}
+  @media(min-width:900px){#mgr-simple-shell #mgr-simple-lead-actions .action-tiles{grid-template-columns:repeat(4,1fr)} #mgr-simple-shell #mgr-simple-supervisor-actions{display:grid;grid-template-columns:1fr 1fr;column-gap:10px} #mgr-simple-shell #mgr-simple-supervisor-actions .section-title{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -3613,6 +3665,8 @@
 
 <!-- ============ MANAGER / SUPPORT (Team + Requests + Operations) ============ -->
 <div class="screen" id="screen-bedcheck">
+  <div id="mg-top"><span><span class="mg-brand">aramark <b>·</b> <span id="mg-role">Manager</span></span><span class="mg-sub" id="mg-date"></span></span>
+    <div class="mg-acts"><button class="mg-ib" onclick="toggleTheme()" aria-label="Toggle light/dark theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button><button class="mg-ib" onclick="requestPushPermission()" aria-label="Turn on alerts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg></button><button class="mg-ib" onclick="staffLogout()" aria-label="Sign out"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 17l-5-5 5-5M5 12h11"/></svg></button></div></div>
   <div class="brand-header">
     <div class="brand-block">
       <div>
@@ -3633,12 +3687,12 @@
     <div id="mgr-simple-shell">
       <div class="gameday-banner" id="mgr-gameday-info-card" style="display:none" onclick="mgrOpenGameDayInfo()" role="button" tabindex="0" aria-label="View game day details">
         <div style="display:flex;justify-content:space-between;align-items:center">
-          <div>
+          <span class="mg-gd-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div style="flex:1;min-width:0">
             <div style="font-size:10px;font-weight:800;letter-spacing:1px;opacity:0.85">GAME DAY</div>
             <div style="font-size:15px;font-weight:800;margin-top:2px" id="mgr-gameday-title">Game Day Information</div>
             <div style="font-size:11px;opacity:0.85;margin-top:1px" id="mgr-gameday-sub">Loading updated game details…</div>
           </div>
-          <div style="font-size:20px;opacity:0.8">›</div>
+          <span class="mg-gd-det">Details</span>
         </div>
       </div>
       <div id="mgr-push-switch" style="display:none;margin-bottom:10px"></div>
@@ -3653,30 +3707,29 @@
       </div>
 
       <button class="gameday-report-btn" type="button" id="mgr-simple-feedback-btn" onclick="openGameDayFeedback()">
-        <span>🗣️ Game-Day Feedback</span>
-        <span class="sub">Compliment, concern, or issue ↗</span>
+        <span class="mg-fb-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span><b>Game-Day Feedback</b><small>Compliment, concern, or issue</small></span><span class="mg-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
       </button>
 
       <div id="mgr-simple-lead-actions">
         <div class="action-tiles">
           <div class="action-tile" onclick="mgrSimpleChecks()">
-            <span class="tile-icon">📋</span>
+            <span class="tile-icon mg-ic-checks"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3M9 11l2 2 4-4M9 17h6"/></svg></span>
             <div class="tile-label">Checks</div>
             <div class="tile-sub">Opening · Count In · During · Count Out · Closing</div>
           </div>
-          <div class="action-tile tile-red" onclick="mgrSimpleRequests()">
-            <span class="tile-icon">📦</span>
+          <div class="action-tile" onclick="mgrSimpleRequests()">
+            <span class="tile-icon mg-ic-req"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>
             <div class="tile-label">Requests</div>
             <div class="tile-sub">Stock · Force Stock · Food · IT</div>
             <span class="tile-badge" id="mgr-simple-req-badge" style="display:none">0</span>
           </div>
           <div class="action-tile" onclick="mgrSimpleFoodSafety()">
-            <span class="tile-icon">🌡️</span>
+            <span class="tile-icon mg-ic-food"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14V5a2 2 0 1 1 4 0v9"/><circle cx="12" cy="17.5" r="3.5"/><path d="M12 14v3.5"/></svg></span>
             <div class="tile-label">Food Safety</div>
             <div class="tile-sub">Temps · Sanitizer · Holding</div>
           </div>
           <div class="action-tile" onclick="mgrSimpleTeam()">
-            <span class="tile-icon">👥</span>
+            <span class="tile-icon mg-ic-team"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.6c2.6.3 4.4 2.1 5 5.4"/></svg></span>
             <div class="tile-label">My Team</div>
             <div class="tile-sub">Staff · Feedback · Walk-in</div>
           </div>
@@ -3686,32 +3739,32 @@
       <div id="mgr-simple-supervisor-actions">
         <div class="section-title" id="mgr-simple-allstands-title">Supervisor — All Stands</div>
         <button class="big-action" id="mgr-invtracker-btn" style="border-left:4px solid var(--asu-maroon)" onclick="goInvTracker()">
-          <span class="icon">📦</span>
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>
           <span class="text"><div>Checkout &amp; Inventory Tracker</div><div class="sub">Count In / Count Out · boxes received at the exit</div></span>
         </button>
         <button class="big-action" style="border-left:4px solid var(--asu-maroon)" onclick="showScLogins()">
-          <span class="icon">🏪</span>
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-4M14 21v-3"/></svg></span>
           <span class="text"><div>Sign-in help &amp; QR</div><div class="sub">App QR · what each subcontractor stand types to sign in</div></span>
         </button>
         <button class="big-action" style="border-left:4px solid var(--asu-maroon)" onclick="goAllStandsLive()">
-          <span class="icon">📊</span>
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
           <span class="text"><div>All Stands Live</div><div class="sub">Who's working at every stand</div></span>
         </button>
         <button class="big-action" style="border-left:4px solid var(--asu-maroon)" onclick="goAllChecksStatus()">
-          <span class="icon">📋</span>
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>
           <span class="text"><div>Stand Status</div><div class="sub">Checks · Inventory · Food Safety · tap missing work</div></span>
         </button>
         <button class="big-action" id="mgr-alerts-check-btn" style="border-left:4px solid var(--asu-maroon);display:none" onclick="goAlertsCheck()">
-          <span class="icon">📲</span>
+          <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg></span>
           <span class="text"><div>Who has alerts on</div><div class="sub">Today's leads, supervisors, warehouse, food, IT</div></span>
         </button>
       </div>
 
       <div id="mgr-simple-extra-tools" style="display:none">
         <button class="big-action" id="mgr-tools-toggle" style="border-left:4px solid var(--asu-gold);width:100%" onclick="toggleManagerToolsMenu()">
-          <span class="icon">🧰</span>
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
           <span class="text"><div>Manager Tools</div><div class="sub" id="mgr-tools-toggle-sub">Reports · Break sheets · Transfers · Refunds · Maintenance</div></span>
-          <span id="mgr-tools-chevron" style="margin-left:auto;font-size:18px;color:var(--text-3);transition:transform .2s">▾</span>
+          <span id="mgr-tools-chevron" style="margin-left:auto;font-size:18px;color:var(--text-3);transition:transform .2s"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
         </button>
         <div id="mgr-simple-extra-tools-list" class="mgr-tools-grid" style="display:none"></div>
       </div>
@@ -5339,7 +5392,7 @@
     Date.prototype[fn]=function(loc,opt){opt=Object.assign({timeZone:'America/Phoenix'},opt||{});return orig.call(this,loc,opt);};
   });
 })();
-const BUILD_TAG = '2026-11-29-fix-182';
+const BUILD_TAG = '2026-11-29-fix-183';
 const state = {
   user: null,
   attendance: 'not_started',
@@ -12947,12 +13000,22 @@ function renderSupervisorStyleExtraAccess(role){
   const toggle=document.getElementById('mgr-tools-toggle');
   const chev=document.getElementById('mgr-tools-chevron');
   if(toggle)toggle.classList.toggle('open',!!state._mgrToolsOpen);
-  if(chev)chev.textContent='▾';
+  if(chev)chev.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   list.innerHTML=items.map(it=>`<button class="big-action" style="border-left:4px solid var(--asu-gold)" onclick="${it.action}">
-    <span class="icon">${it.icon}</span>
+    <span class="icon">${MG_TOOL_IC[it.key]||it.icon}</span>
     <span class="text"><div>${escapeHtml(it.title)}</div><div class="sub">${escapeHtml(it.sub)}</div></span>
   </button>`).join('');
 }
+
+// ── fix-183: manager home header (mockup). Reads the same labels the old header shows. ──
+const MG_TOOL_IC = {"admin": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/></svg>", "inv": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M9 3v2h6V3M9 10h6M9 14h6M9 18h3\"/></svg>", "maint": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z\"/></svg>", "refunds": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/><path d=\"M7 10v4M17 10v4\"/></svg>", "reports": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z\"/></svg>", "runners": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15.5 8.5l-2 5-5 2 2-5z\"/></svg>", "times": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg>", "transfers": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 8h13l-3-3M20 16H7l3 3\"/></svg>", "rsaccess": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/></svg>", "bottles": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 2h4v4l1.5 3v12a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1V9L10 6z\"/></svg>"};
+function mgHeaderSync() {
+  const r = document.getElementById('mgr-role-label'), d = document.getElementById('bc-meta'), mr = document.getElementById('mg-role'), md = document.getElementById('mg-date');
+  if (mr && r) { const s = String(r.textContent || 'Manager').trim().toLowerCase(); mr.textContent = s.charAt(0).toUpperCase() + s.slice(1); }
+  if (md && d) md.textContent = d.textContent || '';
+}
+(function () { const go = () => { mgHeaderSync(); ['mgr-role-label', 'bc-meta'].forEach(id => { const el = document.getElementById(id); if (el) new MutationObserver(mgHeaderSync).observe(el, {childList: true, characterData: true, subtree: true}); }); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go(); })();
 // Show/hide the Manager Tools menu.
 function toggleManagerToolsMenu(){
   state._mgrToolsOpen=!state._mgrToolsOpen;
@@ -26346,7 +26409,7 @@ async function openLiquorBottles(tab) {
   el.style.cssText = 'position:fixed;inset:0;z-index:9000;background:var(--bg,#fff);overflow:auto;-webkit-overflow-scrolling:touch';
   btEnsureCss();
   const who = (state.staffAccount && state.staffAccount.name) || '';
-  const tabs = btIsSeller() ? ['sell:💵 Sell a bottle', 'look:🔎 Look up'] : ['tag:🏷️ Tag', 'move:🚚 Move', 'sell:💵 Sell', 'empty:🍾 Empty', 'list:📋 Bottles', 'look:🔎 Look up', 'setup:⚙️ Setup'];
+  const tabs = btIsSeller() ? ['sell:💵 Sell a bottle'] : ['tag:🏷️ Tag', 'move:🚚 Move', 'sell:💵 Sell', 'empty:🍾 Empty', 'list:📋 Bottles', 'look:🔎 Look up', 'setup:⚙️ Setup'];
   el.innerHTML = '<div class="bt-wrap">' +
     '<div class="bt-head"><div><div class="bt-title">🍾 Bottle Tracker</div><div class="bt-sub">' + escapeHtml([who, btIsSeller() ? 'Suite bottle sales' : 'Premium liquor'].filter(Boolean).join(' · ')) + '</div></div><button class="bt-close" onclick="closeLiquorBottles()">Close</button></div>' +
     '<div id="bt-outbox"></div>' +
@@ -26357,7 +26420,7 @@ async function openLiquorBottles(tab) {
   btRenderOutbox();
   await btLoadBasics();
   if (btIsSeller()) { await btLoadSellAccess(); _bt.sellLoc = _bt.sellLoc || (state.staffAccount && state.staffAccount.sellLoc) || ''; }
-  btTab(btIsSeller() ? (tab === 'look' ? 'look' : 'sell') : (tab || _bt.tab || 'tag'));
+  btTab(btIsSeller() ? 'sell' : (tab || _bt.tab || 'tag'));
   btFlushOutbox();
 }
 // Look of the Bottle Tracker (scoped to #bt-overlay; uses the app's theme
@@ -26419,7 +26482,7 @@ function btTab(t) {
   document.querySelectorAll('#bt-tabs [data-bt-tab]').forEach(b => b.classList.toggle('selected', b.dataset.btTab === t));
   const body = document.getElementById('bt-body'); if (!body) return;
   if (_bt.tableMissing) { body.innerHTML = '<div class="notice" style="color:#DC2626">The liquor_bottles table is not set up yet — ask Admin.</div>'; return; }
-  if (btIsSeller() && t !== 'sell' && t !== 'look') t = 'sell';
+  if (btIsSeller() && t !== 'sell') t = 'sell'; // fix-183: sellers get Sell only
   if (t === 'tag') btRenderTag(); else if (t === 'move') btRenderMove(); else if (t === 'sell') btRenderSell(); else if (t === 'empty') btRenderEmpty(); else if (t === 'look') btRenderLook(); else if (t === 'setup') btRenderSetup(); else btRenderList();
 }
 function btNumberBox(action, label) {
@@ -27098,6 +27161,7 @@ async function btLookup(code) {
   return { ok: true, text: no + ': ' + ev.length + ' entries' };
 }
 async function btExportCSV() {
+  if (btIsSeller()) return toast('Only managers can download the bottle list', 'error');
   const since = new Date(Date.now() - 45 * 864e5).toISOString();
   const rows = await btReq('liquor_bottles?or=(status.eq.open,issued_at.gte.' + encodeURIComponent(since) + ')&order=location.asc,item_name.asc,sticker_no.asc&limit=10000&select=*');
   if (!Array.isArray(rows)) return toast('Could not load', 'error');

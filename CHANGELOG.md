@@ -4,6 +4,14 @@ Builds are tagged in `index.html` as `BUILD_TAG` and shown on the login
 screen footer. Newest first. Dates are the build date, not necessarily
 the deploy date — always verify the tag on the live site after deploying.
 
+## 2026-11-29-fix-183 · Manager / Support Manager / Admin home = the approved mockup + Premium seller Sell only
+
+- **Manager, Support Manager and Admin home** (`Manager.dc.html`): new header "aramark · Manager / Support manager / Admin" with the date, dark-mode, alerts and **sign out** buttons; game-day card with a yellow **Details** button; **Game-Day Feedback** row; the 4 tiles (Checks, Requests, Food Safety, My Team) with line icons and a red **"3 open"** chip on Requests; the all-stand rows (Checkout & Inventory Tracker, Sign-in help & QR, All Stands Live, Stand Status, Who has alerts on) and **Manager Tools** items (Inventory reports, Feedback & Records, Break Time Sheets, Transfers, Refunds, Maintenance, Runner coverage, Admin Control, Restock access, Bottle Tracker) with line icons. Laptop: centered, 4 tiles in a row and the all-stand rows two per row.
+- Same buttons and functions for every role (tested: every button on manager, support manager and admin opens the same thing as fix-182).
+- **Premium sellers: Sell only.** The bottle tracker no longer shows "Look up" to sellers (they never had the CSV; the CSV download now also refuses a seller).
+- Tested on the test project; sign-in (15), lead Start/break/back, Count, chat and golf carts pass; no page errors.
+- **Undo:** fix-182 zip.
+
 ## 2026-11-29-fix-182 · one Chat / Call button + chat and contacts in the new look
 
 - **One floating button.** The red "Chat" pill is back (people without chat see "Call"); the separate 📞 button never shows. Chat has a **Call** tab with the emergency numbers, so one button does both. The automatic alerts / contacts pop-ups stay off (UI_QUIET).
