@@ -2392,6 +2392,26 @@
   #mgr-simple-shell #mgr-tools-chevron{font-size:0!important;display:flex;color:var(--text-2)}
   #mgr-simple-shell .mgr-tools-grid .big-action .icon{background:var(--bg-elevated);color:var(--text)}
   @media(min-width:900px){#mgr-simple-shell #mgr-simple-lead-actions .action-tiles{grid-template-columns:repeat(4,1fr)} #mgr-simple-shell #mgr-simple-supervisor-actions{display:grid;grid-template-columns:1fr 1fr;column-gap:10px} #mgr-simple-shell #mgr-simple-supervisor-actions .section-title{grid-column:1/-1}}
+
+  /* fix-184: Manager Tools look */
+  #screen-bedcheck.mt-tool .mgr-v10-role-line,#screen-bedcheck.mt-tool #mgr-coverage-profile{display:none!important}
+  #screen-bedcheck.mt-tool #mgr-v10-shell{max-width:760px;margin:0 auto}
+  #screen-bedcheck .mgr-v10-tool-back{display:none;align-items:center;gap:12px;width:100%;background:none;border:0;padding:4px 0 14px;margin:0 0 6px;border-bottom:1px solid var(--border);text-align:left;cursor:pointer;color:var(--text);font-family:inherit;box-shadow:none}
+  #screen-bedcheck .mgr-v10-tool-back .mt-bk{width:44px;height:44px;min-width:44px;border-radius:12px;border:1px solid var(--border-strong);background:var(--bg-card);display:flex;align-items:center;justify-content:center}
+  #screen-bedcheck .mgr-v10-tool-back small{display:block;font-size:13px;font-weight:700;color:#C8102E}
+  [data-theme="dark"] #screen-bedcheck .mgr-v10-tool-back small{color:#FF8A9A}
+  #screen-bedcheck .mgr-v10-tool-back b{display:block;font-size:22px;font-weight:800;line-height:1.15}
+  #screen-bedcheck.mt-tool .content .btn{border-radius:14px;min-height:50px;font-size:15px;font-weight:800;box-shadow:none}
+  #screen-bedcheck.mt-tool .content .btn-ghost{background:var(--bg-card);border:1px solid var(--border-strong);color:var(--text)}
+  #screen-bedcheck.mt-tool .content .btn-primary{background:#16181D;border-color:#16181D;color:#fff}
+  [data-theme="dark"] #screen-bedcheck.mt-tool .content .btn-primary{background:#fff;color:#16181D}
+  #screen-bedcheck.mt-tool .content .notice.info{font-size:13px!important;border-radius:12px;background:var(--bg-elevated)!important;border-color:var(--border)!important;color:var(--text-2)!important}
+  #screen-bedcheck.mt-tool .content .form-input{border-radius:12px;min-height:48px}
+  #mgr-inv .mt-inv-row{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}
+  #mgr-inv .mt-inv-row .btn{margin:0;width:auto;padding:0 16px;white-space:nowrap}
+  #mgr-inv .mt-inv-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  #mgr-inv .mt-inv-acts .btn{margin:0;line-height:1.2}
+  #mgr-inv .mt-inv-hidden{display:none}
 </style>
 </head>
 <body>
@@ -3922,7 +3942,7 @@
         </div>
       </div>
 
-      <button class="mgr-v10-tool-back" id="mgr-v10-tool-back" onclick="mgrSimpleToolBack()">← Back to Game-Day Home</button>
+      <button class="mgr-v10-tool-back" id="mgr-v10-tool-back" onclick="mgrSimpleToolBack()" aria-label="Back to home"><span class="mt-bk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></span><span><small>Manager Tools</small><b id="mt-title">Tools</b></span></button>
 
       <!-- Hidden compatibility controls: no longer visible in V10, but IDs
            remain so older badge/section helpers never break. -->
@@ -4016,36 +4036,19 @@
       <div id="mgr-kitchen-list" style="margin-top:10px"><div class="loading"><div class="spinner"></div>Loading…</div></div>
     </div>
 
-    <!-- Inventory tab -->
+    <!-- Inventory tab (fix-184: only what managers use — Yellow Dog copy-paste + CSV) -->
     <div id="mgr-inv" style="display:none">
-      <div style="max-width:480px">
-        <div class="notice info" style="font-size:12px">📋 Per-stand inventory counts. Pick a date to see that day's Count In / Count Out values.</div>
-        <label class="form-label" style="margin-top:4px">Game date</label>
-        <div style="display:flex;gap:8px;align-items:center">
-          <input class="form-input" type="date" id="mgr-inv-date" style="margin:0;flex:1">
-          <button class="btn btn-ghost" onclick="document.getElementById('mgr-inv-date').value=localISODate();loadMgrInventory()" style="width:auto;margin:0;padding:14px 16px;white-space:nowrap">Today</button>
-        </div>
-        <button class="btn btn-primary" onclick="loadMgrInventory()" style="margin-top:8px">Load inventory</button>
-        <button class="btn btn-ghost" onclick="exportInvCSV()" style="margin-top:8px">⬇️ Download CSV</button>
-        <button class="btn btn-ghost" onclick="printInvReport()" style="margin-top:8px">🖨️ Printable view</button>
-        <button class="btn btn-ghost" onclick="ydPasteOpen()" style="margin-top:8px">📋 Yellow Dog copy-paste (sheet order)</button>
+      <div class="mt-inv-row">
+        <input class="form-input" type="date" id="mgr-inv-date" style="margin:0" aria-label="Game date">
+        <button class="btn btn-ghost" onclick="document.getElementById('mgr-inv-date').value=localISODate();loadMgrInventory()">Today</button>
+        <button class="btn btn-primary" onclick="loadMgrInventory()">Load</button>
       </div>
-      <div style="height:1px;background:var(--border);margin:14px 0"></div>
-      <div style="max-width:480px">
-        <div class="notice info" style="font-size:12px;background:rgba(0,166,81,0.08);border-color:rgba(0,166,81,0.25)">📦 Warehouse pre-game stock counts — what warehouse recorded when stocking each stand. Export for Yellow Dog.</div>
-        <button class="btn btn-ghost" onclick="loadWarehouseCounts()" style="margin-top:8px">📦 View warehouse counts</button>
-        <button class="btn btn-ghost" onclick="exportWarehouseCountsCSV()" style="margin-top:8px">⬇️ Export warehouse counts (CSV)</button>
-      </div>
-      <div id="mgr-whcounts-list" style="margin-top:12px"></div>
-      <div style="height:1px;background:var(--border);margin:14px 0"></div>
-      <div style="max-width:480px">
-        <div class="notice info" style="font-size:12px;background:rgba(124,58,237,0.08);border-color:rgba(124,58,237,0.25)">📒 End-of-game stock ledger — every single movement (transfers, force-stock, counts, waste). The complete audit trail. Nothing missed.</div>
-        <button class="btn btn-primary" onclick="loadStockLedger()" style="margin-top:8px">📒 Load stock ledger &amp; summary</button>
-      </div>
-      <button class="btn btn-ghost" onclick="exportLedgerCSV()" style="margin-top:8px">⬇️ Export raw ledger (CSV)</button>
-      <button class="btn btn-ghost" onclick="exportLedgerSummaryCSV()" style="margin-top:8px">⬇️ Export summary (CSV)</button>
-      <div id="mgr-ledger-list" style="margin-top:12px"></div>
       <div id="mgr-inv-list" style="margin-top:12px"></div>
+      <div class="mt-inv-acts">
+        <button class="btn btn-primary" onclick="ydPasteOpen()" style="grid-column:1/-1">Yellow Dog copy-paste (sheet order)</button>
+        <button class="btn btn-ghost" onclick="exportInvCSV()" style="grid-column:1/-1">Download CSV (sheet order)</button>
+      </div>
+      <div class="mt-inv-hidden"><div id="mgr-whcounts-list"></div><div id="mgr-ledger-list"></div></div>
     </div>
 
     <!-- Transfers tab -->
@@ -5392,7 +5395,7 @@
     Date.prototype[fn]=function(loc,opt){opt=Object.assign({timeZone:'America/Phoenix'},opt||{});return orig.call(this,loc,opt);};
   });
 })();
-const BUILD_TAG = '2026-11-29-fix-183';
+const BUILD_TAG = '2026-11-29-fix-184';
 const state = {
   user: null,
   attendance: 'not_started',
@@ -13290,7 +13293,7 @@ function openLeadershipRequestMonitor(){
   if(!(state.staffAccount&&state.staffAccount.group==='manager'&&['support_manager','manager','admin'].includes(state.staffAccount.role)))return;
   state.standTaskReturnScreen='screen-submenu-requests';
   showScreen('screen-bedcheck');
-  const screen=document.getElementById('screen-bedcheck');if(screen)screen.classList.add('simple-tool-open');
+  const screen=document.getElementById('screen-bedcheck');if(screen){screen.classList.add('simple-tool-open');screen.classList.remove('mt-tool');}
   {
     state.mgrV10View='requests';
     mgrV10HidePanels();
@@ -14008,7 +14011,7 @@ function mgrSimpleOpenTeamControl(){
 
 function mgrSimpleToolBack(){
   const screen=document.getElementById('screen-bedcheck');
-  if(screen)screen.classList.remove('simple-tool-open');
+  if(screen)screen.classList.remove('simple-tool-open','mt-tool');
   state.mgrV10Tool='';
   mgrV10HidePanels();
   setupMgrSimpleHome();
@@ -14148,6 +14151,8 @@ function mgrV10OpenTool(tab){
   const manage=document.getElementById('mgr-v10-manage');if(manage)manage.style.display='none';
   const back=document.getElementById('mgr-v10-tool-back');if(back)back.style.display='flex';
   const panel=document.getElementById('mgr-'+tab);if(panel)panel.style.display='block';
+  if(screen)screen.classList.add('mt-tool');
+  { const ti=document.getElementById('mt-title'); if(ti)ti.textContent=({inv:'Inventory',reports:'Feedback & Records',times:'Break Time Sheets',transfers:'Transfers',refunds:'Refunds',maint:'Maintenance',runners:'Runner coverage',admin:'Admin Control',carts:'Golf cart log'})[tab]||'Tools'; }
 
   if(tab==='inv'&&!document.getElementById('mgr-inv-date').value)document.getElementById('mgr-inv-date').value=localISODate();
   if(tab==='transfers')loadMgrTransfers();

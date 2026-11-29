@@ -4,6 +4,13 @@ Builds are tagged in `index.html` as `BUILD_TAG` and shown on the login
 screen footer. Newest first. Dates are the build date, not necessarily
 the deploy date — always verify the tag on the live site after deploying.
 
+## 2026-11-29-fix-184 · Manager Tools: new look, Inventory trimmed to Yellow Dog copy-paste + CSV
+
+- Every Manager Tool (Inventory, Feedback & Records, Break Time Sheets, Transfers, Refunds, Maintenance, Runner coverage, Admin Control) opens under one header: back square · "Manager Tools" · the tool name. The old "Manager · MANAGER · Game-day operations" line (it said Manager even for Admin) is gone while a tool is open. Buttons: white outlined / dark main button.
+- **Inventory** now shows only: date · Today · Load, the stand list, **Yellow Dog copy-paste (sheet order)** and **Download CSV (sheet order)**. Removed from this screen: Printable view, View/Export warehouse counts, Load stock ledger, Export raw ledger, Export summary (the code is kept; warehouse keeps its own counts screen). Tested: CSV downloads in sheet order and the Yellow Dog copy-paste opens with the stand's counts.
+- Same routes for every manager / support manager / admin button as fix-183; sign-in, lead Start/break/back and chat pass; no page errors.
+- **Undo:** fix-183 zip.
+
 ## 2026-11-29-fix-183 · Manager / Support Manager / Admin home = the approved mockup + Premium seller Sell only
 
 - **Manager, Support Manager and Admin home** (`Manager.dc.html`): new header "aramark · Manager / Support manager / Admin" with the date, dark-mode, alerts and **sign out** buttons; game-day card with a yellow **Details** button; **Game-Day Feedback** row; the 4 tiles (Checks, Requests, Food Safety, My Team) with line icons and a red **"3 open"** chip on Requests; the all-stand rows (Checkout & Inventory Tracker, Sign-in help & QR, All Stands Live, Stand Status, Who has alerts on) and **Manager Tools** items (Inventory reports, Feedback & Records, Break Time Sheets, Transfers, Refunds, Maintenance, Runner coverage, Admin Control, Restock access, Bottle Tracker) with line icons. Laptop: centered, 4 tiles in a row and the all-stand rows two per row.
