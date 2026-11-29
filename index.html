@@ -2292,6 +2292,54 @@
   #screen-inventory .iv-exp.ok{color:#15803D}
   [data-theme="dark"] #screen-inventory .iv-exp{color:#F7C58A}
   [data-theme="dark"] #screen-inventory .iv-exp.ok{color:#6EE7A0}
+
+  /* fix-182: one floating Chat / Call button */
+  body.ui-quiet #float-contact-btn.visible{display:flex!important}
+  #float-sos-btn{display:none!important}
+  .float-contact{background:#C8102E;height:52px;padding:0 20px 0 16px;gap:8px;font-size:16px;font-weight:800;box-shadow:0 0 0 5px rgba(200,16,46,.15),0 6px 16px rgba(0,0,0,.18)}
+  .float-contact #fc-icon{display:flex;align-items:center}
+  .float-contact .fc-label{display:inline!important}
+  #screen-chat .chat-req-label{flex-basis:100%}
+  .float-contact.active{background:#fff;color:#C8102E}
+  /* chat screen */
+  #screen-chat .page-header{background:var(--bg-card);border-bottom:1px solid var(--border);padding:14px 16px;gap:12px;align-items:center}
+  #screen-chat .page-header .back-btn{width:44px;height:44px;min-width:44px;border-radius:12px;border:1px solid var(--border-strong);background:var(--bg-card);color:var(--text);display:flex;align-items:center;justify-content:center;font-size:0;padding:0}
+  #screen-chat .page-header .back-btn::after{content:none;display:none}
+  #screen-chat .page-header .back-btn svg{width:22px;height:22px}
+  #screen-chat .page-title{font-size:20px;font-weight:800;color:var(--text)}
+  #screen-chat .page-sub{font-size:13px;color:var(--text-2)}
+  #screen-chat .content{max-width:720px;margin:0 auto;width:100%;box-sizing:border-box}
+  #screen-chat .chat-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg-elevated);border-radius:14px;padding:4px;margin-bottom:12px}
+  #screen-chat .chat-tabs:has(#chat-tab-sclogins:not([style*="none"])){grid-template-columns:1fr 1fr 1fr}
+  #screen-chat .chat-tabs .chip{margin:0;min-height:44px;border:0;border-radius:11px;background:transparent;color:var(--text-2);font-size:15px;font-weight:800;justify-content:center}
+  #screen-chat .chat-tabs .chip.selected{background:var(--bg-card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+  #screen-chat #chat-who{border-radius:14px!important;font-size:13px!important}
+  #screen-chat .cb{border-radius:18px;font-size:15.5px;padding:10px 14px 7px;box-shadow:none}
+  #screen-chat .cb.mine{background:#16181D;color:#fff;border-bottom-right-radius:6px}
+  [data-theme="dark"] #screen-chat .cb.mine{background:#fff;color:#16181D}
+  #screen-chat .cb.theirs{background:var(--bg-card);border:1px solid var(--border);border-bottom-left-radius:6px}
+  #screen-chat .cm-av{width:34px;height:34px;flex:0 0 34px;font-size:12px}
+  #screen-chat .chat-compose{background:var(--bg-card);border-top:1px solid var(--border);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+  #screen-chat .chat-req-label{font-size:12px;letter-spacing:.04em;color:var(--text-2);margin-bottom:2px}
+  #screen-chat .chat-req{display:flex;flex-wrap:wrap;gap:8px}
+  #screen-chat .chat-req button{border:1px solid #B9C7EE;background:var(--bg-card);color:#163E91;border-radius:999px;padding:0 14px;min-height:40px;font-size:14px;font-weight:800}
+  #screen-chat .chat-req button span{display:none}
+  [data-theme="dark"] #screen-chat .chat-req button{color:#9DB8FF;border-color:rgba(157,184,255,.4)}
+  #screen-chat .chat-quick .chip{border-radius:999px;min-height:38px;font-weight:700}
+  #screen-chat .chat-to .chip{border-radius:999px;min-height:40px;font-weight:800;border:1px solid var(--border-strong);background:var(--bg-card);color:var(--text)}
+  #screen-chat .chat-to .chip.selected{background:#16181D;border-color:#16181D;color:#fff}
+  [data-theme="dark"] #screen-chat .chat-to .chip.selected{background:#fff;border-color:#fff;color:#16181D}
+  #screen-chat .chat-compose textarea{border-radius:14px;min-height:50px;padding:13px 14px}
+  #screen-chat #chat-send-btn{width:50px!important;min-width:50px;height:50px!important;padding:0!important;border-radius:14px;background:#C8102E;font-size:0;display:flex;align-items:center;justify-content:center;box-shadow:none}
+  #screen-chat #chat-send-btn svg{width:22px;height:22px}
+  /* contacts list */
+  .contact-popup{border-radius:22px 22px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+  .contact-popup-item{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:12px 14px;gap:12px}
+  .contact-popup-item .cp-icon{width:44px;height:44px;min-width:44px;border-radius:12px;background:var(--bg-elevated);display:flex;align-items:center;justify-content:center;font-size:22px}
+  .contact-popup-item .cp-name{font-size:16px;font-weight:800}
+  .contact-popup-item .cp-role{font-size:12px;font-weight:700;letter-spacing:.03em;color:var(--text-2)}
+  .contact-popup-item .cp-phone{font-size:14px;color:var(--text-2)}
+  .contact-popup-item .cp-call{background:var(--bg-card)!important;color:#C8102E!important;border:2px solid #C8102E!important;border-radius:999px!important;min-height:44px;padding:0 16px!important;font-weight:800;box-shadow:none!important}
 </style>
 </head>
 <body>
@@ -4658,14 +4706,14 @@
 <!-- ============ STAND CHAT ============ -->
 <div class="screen" id="screen-chat">
   <div class="page-header">
-    <div class="back-btn" role="button" tabindex="0" aria-label="Back" onclick="chatBack()">←</div>
+    <div class="back-btn" role="button" tabindex="0" aria-label="Back" onclick="chatBack()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></div>
     <div><div class="page-title" id="chat-title">Stand Chat</div><div class="page-sub" id="chat-sub">Today's messages</div></div>
   </div>
   <div class="content">
     <div class="chat-tabs">
-      <button class="chip selected" id="chat-tab-chat" onclick="chatShowTab('chat')">💬 Chat</button>
-      <button class="chip" id="chat-tab-contacts" onclick="showContactPopup()">📞 Call · emergency numbers</button>
-      <button class="chip" id="chat-tab-sclogins" style="display:none" onclick="showScLogins()">🏪 Sign-in help &amp; QR</button>
+      <button class="chip selected" id="chat-tab-chat" onclick="chatShowTab('chat')">Chat</button>
+      <button class="chip" id="chat-tab-contacts" onclick="showContactPopup()">Call</button>
+      <button class="chip" id="chat-tab-sclogins" style="display:none" onclick="showScLogins()">Sign-in help</button>
     </div>
     <div id="chat-inbox"></div>
     <div id="chat-thread-wrap" style="display:none">
@@ -4678,8 +4726,8 @@
         <div class="chat-quick" id="chat-quick"></div>
         <div id="chat-stand-wrap" style="display:none"><input class="form-input" id="chat-stand" list="chat-stand-list" placeholder="📍 Which stand? (required)" autocomplete="off"><datalist id="chat-stand-list"></datalist></div>
         <div class="chat-compose-row">
-          <textarea class="form-input" id="chat-input" rows="1" maxlength="1000" placeholder="Type a message… (e.g. Refund $12 hot dog)" oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,120)+'px'"></textarea>
-          <button class="btn btn-primary" id="chat-send-btn" onclick="chatSend()">Send</button>
+          <textarea class="form-input" id="chat-input" rows="1" maxlength="1000" placeholder="Type a message" oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,120)+'px'"></textarea>
+          <button class="btn btn-primary" id="chat-send-btn" onclick="chatSend()" aria-label="Send"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2-7z"/></svg></button>
         </div>
       </div>
     </div>
@@ -5291,7 +5339,7 @@
     Date.prototype[fn]=function(loc,opt){opt=Object.assign({timeZone:'America/Phoenix'},opt||{});return orig.call(this,loc,opt);};
   });
 })();
-const BUILD_TAG = '2026-11-28-fix-181';
+const BUILD_TAG = '2026-11-29-fix-182';
 const state = {
   user: null,
   attendance: 'not_started',
@@ -17714,8 +17762,8 @@ function updateFloatingContactVisibility(){
   const blocked=['screen-login','screen-npo-login','screen-npo-stand-picker','screen-chat','screen-pin','screen-golfcart','screen-kitchen'].includes(state.currentScreen)||(state.currentScreen==='screen-bedcheck'&&!chatLevel());
   const chat=!!chatLevel();
   const ic=document.getElementById('fc-icon'),lb=document.getElementById('fc-label');
-  if(ic)ic.textContent=chat?'💬':'📞';
-  if(lb)lb.textContent=chat?'Chat':'Contacts';
+  if(ic)ic.innerHTML=chat?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
+  if(lb)lb.textContent=chat?'Chat':'Call';
   btn.classList.toggle('visible',loggedIn&&!blocked&&(chat||_contacts.length>0));
   document.body.classList.toggle('has-float-btn',btn.classList.contains('visible'));
   // 📞 Emergency numbers: every login, every screen except sign-in.
@@ -17837,7 +17885,7 @@ function showContactPopup() {
             <div class="cp-name">${c.name}</div>
             <div class="cp-phone">${c.phone||'No number on file'}</div>
           </div>
-          <button class="cp-call" onclick="callContact('${c.phone||''}','${c.name}')">${c.phone?'📞 Call':'—'}</button>
+          <button class="cp-call" onclick="callContact('${c.phone||''}','${c.name}')">${c.phone?'Call':'—'}</button>
         </div>`).join('')}
       ${/* fix-159: sign-in help & QR lives only behind 🏪 Sign-in help (Chat / home), not repeated in Contacts */''}
 
@@ -24290,10 +24338,10 @@ async function chatOpenThread(stand) {
   state._chatStand = stand;
   document.getElementById('chat-inbox').style.display = 'none';
   document.getElementById('chat-thread-wrap').style.display = '';
-  document.getElementById('chat-title').textContent = '💬 ' + stand;
+  document.getElementById('chat-title').textContent = stand;
   document.getElementById('chat-sub').textContent = 'You: ' + (chatMe().role || '') + ' · today';
   const reqEl = document.getElementById('chat-req');
-  if (reqEl) reqEl.innerHTML = (chatLevel() === 'crew' || chatLevel() === 'lead') ? '<div class="chat-req-label">NEED A SUPERVISOR FOR…</div>' + CHAT_REQUESTS.map(([ic, t]) => '<button onclick="chatRequest(this.dataset.t)" data-t="' + escapeAttr(t) + '"><span>' + ic + '</span>' + escapeHtml(t) + '</button>').join('') : '';
+  if (reqEl) reqEl.innerHTML = (chatLevel() === 'crew' || chatLevel() === 'lead') ? '<div class="chat-req-label">NEED SOMETHING? ONE TAP SENDS IT</div>' + CHAT_REQUESTS.map(([ic, t]) => '<button onclick="chatRequest(this.dataset.t)" data-t="' + escapeAttr(t) + '"><span>' + ic + '</span>' + escapeHtml(t) + '</button>').join('') : '';
   document.getElementById('chat-quick').innerHTML = (CHAT_QUICK[chatLevel()] || []).map(q => '<button class="chip" onclick="chatSend(this.dataset.q)" data-q="' + escapeAttr(q) + '">' + escapeHtml(q) + '</button>').join('');
   document.getElementById('chat-thread').innerHTML = '<div class="loading"><div class="spinner"></div>Loading...</div>';
   const th = state._chatThread = {stand, rows:[], maxId:0, pending:[], people:null, to:null};

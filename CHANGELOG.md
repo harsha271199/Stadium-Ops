@@ -4,6 +4,14 @@ Builds are tagged in `index.html` as `BUILD_TAG` and shown on the login
 screen footer. Newest first. Dates are the build date, not necessarily
 the deploy date — always verify the tag on the live site after deploying.
 
+## 2026-11-29-fix-182 · one Chat / Call button + chat and contacts in the new look
+
+- **One floating button.** The red "Chat" pill is back (people without chat see "Call"); the separate 📞 button never shows. Chat has a **Call** tab with the emergency numbers, so one button does both. The automatic alerts / contacts pop-ups stay off (UI_QUIET).
+- **Chat screen** (`Chat.dc.html` look): new header, Chat / Call tabs, dark bubbles for your messages, white for others, request buttons (Refund, Customer complaint, Comp / price, SOS) and "Send to" as pills, round red Send. Same messages, same people get the alert.
+- **Contacts list**: clean rows with a red-outline Call button.
+- Tested on the test project: the button shows on home, Checks and Count; a message sends and shows; contacts open; sign-in (15), golf carts, lead Start/break/back, Count sections and warehouse home pass; no page errors.
+- **Undo:** fix-181 zip.
+
 ## 2026-11-28-fix-181 · quieter screens + Count sections like the mockup
 
 - **Quiet for now** (one switch, `UI_QUIET = true` in index.html): no "Add to Home Screen" banner, no automatic "Game-day alerts" or contacts pop-up after sign-in (the 🔔 button still opens alerts), and the floating chat/contacts button is hidden. Food team still has its own chat link. Set `UI_QUIET = false` to bring them all back.
