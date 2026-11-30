@@ -4,6 +4,8 @@
   schedule). Remove only turns access off (is_active=false) — nothing is deleted. The old
   ID form stays as a small "Add by employee ID" fallback. Same cart_drivers table, same
   key check at checkout (driver id ends with the person's id).
+- Inner-screen headers (Checks, Requests, Count, Food Safety, My Team, Chat, All Stands Live,
+  Stand Status, tracker...) get the iPhone status-bar space back, so the back button is tappable.
 - Warehouse employee header = mockup header (red kicker + bold title, SVG icon buttons),
   sentence-case role label, no emoji on job cards / buttons, "Assigned to you" / "Urgent"
   pills, quieter card borders, each Short/Can't-fill row says which order it is for when a
@@ -40,6 +42,10 @@ CSS = r'''
   #screen-warehouse .wh-fix-btn{background:var(--bg-card)!important;border:1px solid var(--border-strong)!important;color:var(--text)!important;box-shadow:none}
   #screen-warehouse .wh-fix-btn.no{color:#C8102E!important;border-color:#F2B8C1!important}
   #screen-warehouse .wh-emp-actions button{background:var(--bg-card);border:1px solid var(--border-strong);color:var(--text);box-shadow:none;display:flex;align-items:center;justify-content:center;gap:8px}
+  /* fix-187: inner-screen headers leave room for the iPhone clock/notch again (installed app runs
+     full-screen; fix-178..186 headers had dropped it, so the back button sat under the status bar) */
+  .screen .page-header{padding-top:calc(env(safe-area-inset-top) + 14px)!important}
+  #screen-inventory .page-header{padding-top:calc(env(safe-area-inset-top) + 12px)!important}
   /* fix-187: Carts pane */
   #wh-mode-cart .card{border-radius:16px;box-shadow:none;border:1px solid var(--border)}
   #wh-mode-cart .wxd-key{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:14px;border:0;background:#16181D;color:#fff;font-size:16px;font-weight:800;font-family:inherit;margin-bottom:14px;cursor:pointer}

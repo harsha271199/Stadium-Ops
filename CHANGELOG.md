@@ -4,6 +4,21 @@ Builds are tagged in `index.html` as `BUILD_TAG` and shown on the login
 screen footer. Newest first. Dates are the build date, not necessarily
 the deploy date — always verify the tag on the live site after deploying.
 
+## 2026-11-30-fix-187 · back buttons on iPhone, golf cart access list, warehouse look
+
+- Back buttons: on the installed iPhone app the redesigned inner screens (Checks, Requests,
+  Count In/Out, Food Safety, My Team, Chat, All Stands Live, Stand Status, tracker…) had lost
+  the status-bar space, so the back button sat under the clock and could not be tapped. Fixed
+  for every inner screen.
+- Golf cart: first-time drivers crashed on the policy screen (a removed "license" step was still
+  referenced) and never saw "Verification complete". Fixed.
+- Warehouse manager → Carts → "Who can drive": whole warehouse team with Give access / Remove,
+  plus search for anyone (staff or anyone on a schedule). Remove = turn off, nothing deleted.
+  Old ID form kept as "Add by employee ID".
+- Warehouse employee screen: mockup header, no emoji, "Assigned to you" / "Urgent" pills,
+  each Short / Can't-fill row names its order when a stand has several.
+- No data or permission changes. Undo = fix-186 zip (or fix-185, the build on the site now).
+
 ## 2026-11-30-fix-186 · supervisor/manager detail screens: All Stands Live, Stand Status, tracker
 
 - One clean header (chevron back, red subtitle, bold title) on All Stands Live, Stand Status,
