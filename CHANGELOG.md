@@ -4,6 +4,18 @@ Builds are tagged in `index.html` as `BUILD_TAG` and shown on the login
 screen footer. Newest first. Dates are the build date, not necessarily
 the deploy date — always verify the tag on the live site after deploying.
 
+## 2026-11-30-fix-186 · supervisor/manager detail screens: All Stands Live, Stand Status, tracker
+
+- One clean header (chevron back, red subtitle, bold title) on All Stands Live, Stand Status,
+  Checkout & Inventory Tracker, Transfer record, Alerts and Stand requests.
+- Stand Status: one table — Open · In · Mid · Xfer · Out · Close · Food. Green = done (tap to
+  view), grey = not done (tap opens that stand's task), same functions as before.
+- All Stands Live: tiles Open & OK / Need help / Not open yet, filter chips, one row per stand
+  with the reason (short staff, past shift end, not open yet); tap a stand to see its people.
+  Clock out works the same.
+- Tracker: 2×2 tiles on phones, rounded cards, shorter subtitle.
+- No data or permission changes. Undo = fix-185 zip.
+
 ## 2026-11-30-fix-185 · premium polish: Public Sans, live tile chips, no leftover emoji / all-caps, mockup text sizes
 
 - **Public Sans everywhere** (the mockups' font). The font files ship inside the zip in `/fonts` (no Google call, cached for a year); the phone's own font shows while they load. License: `fonts/LICENSE-PublicSans.txt` (SIL Open Font License).
