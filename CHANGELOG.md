@@ -4,6 +4,15 @@ Builds are tagged in `index.html` as `BUILD_TAG` and shown on the login
 screen footer. Newest first. Dates are the build date, not necessarily
 the deploy date — always verify the tag on the live site after deploying.
 
+## 2026-11-30-fix-185 · premium polish: Public Sans, live tile chips, no leftover emoji / all-caps, mockup text sizes
+
+- **Public Sans everywhere** (the mockups' font). The font files ship inside the zip in `/fonts` (no Google call, cached for a year); the phone's own font shows while they load. License: `fonts/LICENSE-PublicSans.txt` (SIL Open Font License).
+- **Live chips on the home tiles** (leads, supervisors, managers, and anyone who sees the tiles): Checks "Next: Opening" / "2 of 5 done · Next: Count In" / "All 5 done"; Requests "1 on the way · 3 waiting" / "Nothing open"; Food Safety "Not logged yet" / "Sanitizer 2 of 3"; My Team "4 of 6 here" (hidden when nobody else is scheduled). Read-only — the same data the screens use; loads once when home opens and every minute after.
+- **Clean-up:** emoji removed from chat "Send to" / who-answers lines, team in/out times and the manager inventory list; role pills read "Manager", "Concession stand lead" instead of ALL CAPS; manager inventory stand list restyled.
+- **Text sizes** brought to the mockup scale (titles 17–20, card titles 15–16, details 13).
+- Tested on the test project: chips correct for lead and manager; every manager / support / admin button routes as in fix-184; sign-in (15), lead Start/break/back, Count, chat, warehouse worker flow, warehouse home and golf carts pass; no page errors.
+- **Undo:** fix-184 zip.
+
 ## 2026-11-29-fix-184 · Manager Tools: new look, Inventory trimmed to Yellow Dog copy-paste + CSV
 
 - Every Manager Tool (Inventory, Feedback & Records, Break Time Sheets, Transfers, Refunds, Maintenance, Runner coverage, Admin Control) opens under one header: back square · "Manager Tools" · the tool name. The old "Manager · MANAGER · Game-day operations" line (it said Manager even for Admin) is gone while a tool is open. Buttons: white outlined / dark main button.

@@ -2412,6 +2412,35 @@
   #mgr-inv .mt-inv-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
   #mgr-inv .mt-inv-acts .btn{margin:0;line-height:1.2}
   #mgr-inv .mt-inv-hidden{display:none}
+
+  /* fix-185: premium polish */
+  @font-face{font-family:'Public Sans';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/public-sans-latin-400-normal.woff2') format('woff2')}@font-face{font-family:'Public Sans';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/public-sans-latin-500-normal.woff2') format('woff2')}@font-face{font-family:'Public Sans';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/public-sans-latin-600-normal.woff2') format('woff2')}@font-face{font-family:'Public Sans';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/public-sans-latin-700-normal.woff2') format('woff2')}@font-face{font-family:'Public Sans';font-style:normal;font-weight:800;font-display:swap;src:url('fonts/public-sans-latin-800-normal.woff2') format('woff2')}
+  body,button,input,select,textarea{font-family:'Public Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',sans-serif}
+  .lt-chip{display:inline-flex;align-items:center;align-self:flex-start;gap:5px;margin-top:auto;font-size:12px;font-weight:800;line-height:1;padding:6px 10px;border-radius:999px;background:var(--bg-elevated);color:var(--text-2);white-space:nowrap}
+  .lt-chip.ok{background:#E7F6EC;color:#15803D}.lt-chip.warn{background:#FDF1E3;color:#8A4205}.lt-chip.bad{background:#FDECEE;color:#9B0C24}.lt-chip.info{background:#E6EDFB;color:#163E91}
+  [data-theme="dark"] .lt-chip.ok{background:rgba(22,163,74,.2);color:#6EE7A0}[data-theme="dark"] .lt-chip.warn{background:rgba(217,119,6,.2);color:#F7C58A}[data-theme="dark"] .lt-chip.bad{background:rgba(200,16,46,.2);color:#FF8A9A}[data-theme="dark"] .lt-chip.info{background:rgba(59,130,246,.18);color:#9DB8FF}
+  .action-tile:has(.lt-chip) .tile-badge{display:none!important}
+  .role-badge{text-transform:lowercase!important;letter-spacing:0!important}
+  .role-badge::first-letter{text-transform:uppercase}
+  #mgr-inv-list .section-title{text-transform:none;letter-spacing:0;font-size:13px;font-weight:800;color:var(--text-2)}
+  #mgr-inv-list .card{border:1px solid var(--border)!important;border-left:1px solid var(--border)!important;border-radius:14px;box-shadow:none;padding:14px!important}
+  #mgr-inv-list .card > div:first-child > div:first-child > div:first-child{font-size:15px!important;font-weight:800!important}
+  #mgr-inv-list .card > div:first-child > div:first-child > div:nth-child(2){font-size:13px!important}
+  /* mockup type scale */
+  :is(#screen-submenu-checks,#screen-submenu-requests,#screen-food-safety,#screen-my-team,#screen-inventory) .page-title{font-size:20px!important}
+  #screen-bedcheck .mgr-v10-tool-back b{font-size:20px}
+  :is(#screen-home,#mgr-simple-shell) .stand-card .full-name{font-size:18px!important}
+  :is(#screen-home,#mgr-simple-shell) .action-tile .tile-label{font-size:16px!important}
+  :is(#screen-home,#mgr-simple-shell) .action-tile .tile-sub{font-size:13px!important}
+  :is(#screen-home,#mgr-simple-shell) .big-action .text>div:first-child{font-size:15px!important}
+  #screen-home #worker-actions .big-action .text>div:first-child{font-size:16px!important}
+  #screen-submenu-checks .chk-tl{font-size:16px}#screen-submenu-checks .chk-ts{font-size:13px}
+  #screen-submenu-requests .rq-o-t{font-size:18px}#screen-submenu-requests .rq-what{font-size:15px}
+  #screen-submenu-requests .sub-menu-btn:not(.rq-order) .smb-label{font-size:15px}
+  #screen-inventory .inv-row-name{font-size:15px}
+  #screen-my-team .mt-name{font-size:16px}
+  #screen-food-safety .fs-unit-name{font-size:15px}
+  #lh-top .lh-brand,#mg-top .mg-brand{font-size:17px}
 </style>
 </head>
 <body>
@@ -5395,7 +5424,7 @@
     Date.prototype[fn]=function(loc,opt){opt=Object.assign({timeZone:'America/Phoenix'},opt||{});return orig.call(this,loc,opt);};
   });
 })();
-const BUILD_TAG = '2026-11-29-fix-184';
+const BUILD_TAG = '2026-11-30-fix-185';
 const state = {
   user: null,
   attendance: 'not_started',
@@ -5437,6 +5466,7 @@ function showScreen(id) {
   clearInterval(state.refreshInterval);
   try{document.body.dataset.bar=id==='screen-inventory'?'inv':id==='screen-order'?'ord':'';}catch(e){}
   updateFloatingContactVisibility();
+  if (id === 'screen-home' || id === 'screen-bedcheck') { state._ltRetry = 0; setTimeout(() => { ltRefresh().catch(() => {}); }, 900); }
   if (id === 'screen-submenu-requests') { prepareRequestHub(); q3State().then(st => { const el = document.getElementById('hub-q3'); if (el) el.innerHTML = q3NoticeHtml(st); }).catch(()=>{}); }
   if (id === 'screen-warehouse') { loadWarehouse(); state.refreshInterval = setInterval(() => loadWarehouse({ auto: true }), 10000); }
   if (id === 'screen-kitchen') { loadKitchenConsole(); state.refreshInterval = setInterval(loadKitchenConsole, 10000); }
@@ -9401,6 +9431,75 @@ async function lhBugSend() {
   lhBugClose(); toast('Thanks, we got it. Admin sees your report.');
 }
 
+
+// ── fix-185: live status chips on home tiles (read-only) + emoji clean-up ──
+function ltStand() {
+  if (typeof isManagerOpsSession === 'function' && isManagerOpsSession()) { const s = document.getElementById('mgr-simple-stand-select'); return (s && s.value) || state.activeStand || ''; }
+  try { return getOperationalStand(getRequesterIdentity()) || (state.user && state.user.stand) || ''; } catch (e) { return (state.user && state.user.stand) || ''; }
+}
+function ltSetChip(tile, txt, cls) {
+  if (!tile) return; let c = tile.querySelector('.lt-chip');
+  if (!txt) { if (c) c.remove(); return; }
+  if (!c) { c = document.createElement('span'); c.className = 'lt-chip'; tile.appendChild(c); }
+  c.className = 'lt-chip ' + (cls || ''); c.textContent = txt;
+}
+function ltTile(on) { return document.querySelector('.screen.active .action-tile[onclick="' + on + '"]'); }
+async function ltRefresh() {
+  const scr = state.currentScreen; if (scr !== 'screen-home' && scr !== 'screen-bedcheck') return;
+  const stand = ltStand();
+  if (!stand) { state._ltRetry = (state._ltRetry || 0) + 1; if (state._ltRetry < 12) setTimeout(() => { ltRefresh().catch(() => {}); }, 1500); return; }
+  state._ltRetry = 0;
+  const seq = (state._ltSeq || 0) + 1; state._ltSeq = seq;
+  const mgr = scr === 'screen-bedcheck';
+  const T = { checks: ltTile(mgr ? 'mgrSimpleChecks()' : 'goChecks()'), req: ltTile(mgr ? 'mgrSimpleRequests()' : "showScreen('screen-submenu-requests')"),
+    food: ltTile(mgr ? 'mgrSimpleFoodSafety()' : 'goFoodSafety()'), team: ltTile(mgr ? 'mgrSimpleTeam()' : 'goMyTeamTileTapped()') };
+  if (!T.checks && !T.req && !T.food && !T.team) return;
+  const day = stadiumDay();
+  const [cs, stockRes, kitchenRows, itRes, fsRows, sched, att] = await Promise.all([
+    T.checks ? api('getAllChecksStatus', { stand }).catch(() => null) : null,
+    T.req ? api('getMyRequests', { stand }).catch(() => ({ requests: [] })) : null,
+    T.req ? kitchenFetchRequests().catch(() => []) : null,
+    T.req ? api('getMyITIssues', { stand }).catch(() => ({ issues: [] })) : null,
+    T.food ? sb('food_safety_logs?stand=eq.' + encodeURIComponent(stand) + '&log_date=eq.' + day + '&select=sanitizer_data,units_data,cooking_data,holding_data').catch(() => null) : null,
+    T.team ? sb('schedule?event_date=eq.' + day + '&location=eq.' + encodeURIComponent(stand) + '&select=employee_id').catch(() => null) : null,
+    T.team ? sb('attendance?updated_at=gte.' + stadiumDayStartISO() + '&stand=eq.' + encodeURIComponent(stand) + '&order=updated_at.desc&select=employee_id,status').catch(() => null) : null]);
+  if (seq !== state._ltSeq || state.currentScreen !== scr) return;
+  if (T.checks && cs && cs.ok) {
+    const s = (cs.stands || []).find(x => x.stand === stand) || {};
+    const order = [['opening', 'Opening'], ['countIn', 'Count In'], ['during', 'During'], ['countOut', 'Count Out'], ['closing', 'Closing']];
+    const done = order.filter(([k]) => s[k]).length, next = order.find(([k]) => !s[k]);
+    ltSetChip(T.checks, done === 5 ? 'All 5 done' : done ? done + ' of 5 done · Next: ' + next[1] : 'Next: ' + next[1], done === 5 ? 'ok' : done ? 'warn' : 'bad');
+  }
+  if (T.req && stockRes) {
+    const way = r => r.status === 'On the way' || r.status === 'on_the_way';
+    const open = [...(stockRes.requests || []).filter(r => r.status === 'Pending' || r.status === 'On the way'),
+      ...(kitchenRows || []).filter(r => r.stand === stand && !['delivered', 'cancelled'].includes(r.status)),
+      ...((itRes && itRes.issues) || []).filter(r => r.status === 'Pending' || r.status === 'On the way')];
+    const w = open.filter(way).length, wait = open.length - w;
+    ltSetChip(T.req, !open.length ? 'Nothing open' : w ? w + ' on the way' + (wait ? ' · ' + wait + ' waiting' : '') : wait + ' waiting', !open.length ? 'ok' : w ? 'info' : 'bad');
+  }
+  if (T.food && Array.isArray(fsRows)) {
+    const r = fsRows[0], san = r && r.sanitizer_data ? ['setup', 'mid', 'close'].filter(k => r.sanitizer_data[k] && String(r.sanitizer_data[k].ppm || '').trim()).length : 0;
+    ltSetChip(T.food, !r ? 'Not logged yet' : san === 3 ? 'Sanitizer 3 of 3' : 'Sanitizer ' + san + ' of 3', !r ? 'warn' : san === 3 ? 'ok' : 'warn');
+  }
+  if (T.team && Array.isArray(sched)) {
+    const ids = new Set(sched.map(x => String(x.employee_id)));
+    const me = String((state.user && state.user.empId) || (state.staffAccount && state.staffAccount.empId) || ''); ids.delete(me);
+    const last = {}; (Array.isArray(att) ? att : []).forEach(a => { if (!(a.employee_id in last)) last[a.employee_id] = a.status; });
+    const here = [...ids].filter(id => last[id] === 'working' || last[id] === 'break').length;
+    if (ids.size) ltSetChip(T.team, here + ' of ' + ids.size + ' here', here === ids.size ? 'ok' : here ? 'warn' : 'bad'); else ltSetChip(T.team, '');
+  }
+}
+setInterval(() => { if (!document.hidden) ltRefresh().catch(() => {}); }, 60000);
+const LT_EMOJI = /(?:[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2190}-\u{21FF}\u{2300}-\u{23FF}]️?‍?)+\s?/gu;
+function ltStripEmoji(root) {
+  if (!root) return; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+  while ((n = w.nextNode())) { const v = n.nodeValue; if (LT_EMOJI.test(v)) { LT_EMOJI.lastIndex = 0; const nv = v.replace(LT_EMOJI, ''); if (nv !== v) n.nodeValue = nv; } LT_EMOJI.lastIndex = 0; }
+}
+(function () { const go = () => ['chat-to', 'chat-who', 'chat-to-note', 'mgr-inv-list', 'my-team-list'].forEach(id => { const el = document.getElementById(id); if (!el) return; let busy = false;
+    new MutationObserver(() => { if (busy) return; busy = true; try { ltStripEmoji(el); } finally { busy = false; } }).observe(el, { childList: true, subtree: true, characterData: true }); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go(); })();
+
 function renderGameDayInfo(){
   const date=(state.user&&state.user.shiftDate)||state.managerGameDayDate||localISODate();
   const g=state.gameDayContent||defaultGameContent(date);
@@ -13150,7 +13249,7 @@ async function setupMgrSimpleHome(){
   await loadManagerGameDayInfo();
 }
 
-function mgrSimpleStandChanged(){
+function mgrSimpleStandChanged(){setTimeout(()=>{ltRefresh().catch(()=>{});},600);
   const sel=document.getElementById('mgr-simple-stand-select');
   const stand=sel&&sel.value||'';
   if(!stand)return;
