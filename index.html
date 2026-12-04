@@ -5536,7 +5536,7 @@
     Date.prototype[fn]=function(loc,opt){opt=Object.assign({timeZone:'America/Phoenix'},opt||{});return orig.call(this,loc,opt);};
   });
 })();
-const BUILD_TAG = '2026-11-30-fix-187';
+const BUILD_TAG = '2026-12-04-fix-188';
 const state = {
   user: null,
   attendance: 'not_started',
@@ -5817,6 +5817,61 @@ function passRenew() {
 setTimeout(passRenew, 8000); setInterval(passRenew, 6 * 3600e3);
 
 // Low-level Supabase REST helper with retry + timeout
+// fix-188: venue scope for supervisors on two-venue days (see svScope below).
+const SV_SEL = 'select=location,site,event_date,employee_id';
+function svVenueKey(site) { const s = String(site || '').trim(); return /dfa|desert\s*financial/i.test(s) ? 'DFA' : (s.toLowerCase() || '?'); }
+function svIsScopedUser() {
+  const u = (typeof state !== 'undefined') && state.user;
+  return !!(u && u.role === 'supervisor' && !(Array.isArray(u.supervisorStands) && u.supervisorStands.length) && !state.staffAccount);
+}
+function svNeedRefresh(path) {
+  if (!svIsScopedUser() || String(path).indexOf(SV_SEL) >= 0) return false;
+  const key = state.user.empId + '|' + stadiumDay();
+  return state._svKey !== key || Date.now() - (state._svAt || 0) > 300000;
+}
+async function svVenueRefresh() {
+  if (state._svP) return state._svP;
+  state._svP = (async () => {
+    try {
+      const u = state.user, key = u.empId + '|' + stadiumDay();
+      const days = [...new Set([stadiumDay(), localISODate()])].join(',');
+      const rows = await sb('schedule?is_test=not.is.true&event_date=in.(' + days + ')&' + SV_SEL);
+      if (!Array.isArray(rows)) return;
+      const tail = String(u.empId || '').slice(-5);
+      const me = rows.find(r => tail && String(r.employee_id || '').endsWith(tail));
+      const myKey = me ? svVenueKey(me.site) : (u.site ? svVenueKey(u.site) : null);
+      const venues = new Map();
+      rows.forEach(r => { if (!r.location) return; const k = svVenueKey(r.site); if (!venues.has(k)) venues.set(k, new Set()); venues.get(k).add(r.location); });
+      let other = null;
+      if (myKey && venues.size > 1) {
+        const mine = venues.get(myKey) || new Set(); other = new Set();
+        venues.forEach((s, k) => { if (k !== myKey) s.forEach(x => { if (!mine.has(x)) other.add(x); }); });
+        if (!other.size) other = null;
+      }
+      state._svOther = other; state._svKey = key; state._svAt = Date.now();
+      state._svVenue = other ? (myKey === 'DFA' ? 'DFA' : (me && me.site) || u.site || '') : '';
+      const sub = document.querySelector('#screen-all-live .page-sub');
+      if (sub) sub.textContent = state._svVenue ? state._svVenue + ' stands · live' : 'All stands · live';
+    } catch (e) {} finally { state._svP = null; }
+  })();
+  return state._svP;
+}
+// Drop rows whose stand(s) all belong to the other venue today. Reads only; config tables untouched.
+function svScope(path, isWrite, v) {
+  try {
+    if (isWrite || !Array.isArray(v) || !v.length || !svIsScopedUser()) return v;
+    const o = state._svOther; if (!o || !o.size) return v;
+    const p = String(path);
+    if (p.indexOf(SV_SEL) >= 0 || /^(staff_|cart_|app_|stands\b|stand_sheets|npo_|premium|zone_|game_day|rpc\/)/.test(p)) return v;
+    const K = ['stand', 'location', 'from_stand', 'to_stand'];
+    return v.filter(r => {
+      if (!r || typeof r !== 'object') return true;
+      let seen = 0, oth = 0;
+      for (const k of K) { const x = r[k]; if (x) { seen++; if (o.has(String(x))) oth++; } }
+      return !seen || oth < seen;
+    });
+  } catch (e) { return v; }
+}
 async function sb(path, opts = {}, tries = 2) {
   const url = SUPA_URL + '/rest/v1/' + path;
   const headers = Object.assign({
@@ -5825,6 +5880,7 @@ async function sb(path, opts = {}, tries = 2) {
     'Content-Type': 'application/json'
   }, passHdr(), opts.headers || {});
   const isWrite = opts.method && ['POST','PATCH','PUT','DELETE'].includes(opts.method);
+  if (!isWrite && svNeedRefresh(path)) { try { await svVenueRefresh(); } catch (e) {} }
   if (isWrite && /^transfer/.test(path) && typeof state !== 'undefined') state._whTfCache = null;
   for (let attempt = 1; attempt <= tries; attempt++) {
     try {
@@ -5846,7 +5902,7 @@ async function sb(path, opts = {}, tries = 2) {
       const text = await res.text();
       if (!text || text.trim() === '') return {};
       if (ct.includes('application/json') || text.trim().startsWith('[') || text.trim().startsWith('{')) {
-        try { return JSON.parse(text); } catch(e) { return {}; }
+        let _j; try { _j = JSON.parse(text); } catch(e) { return {}; } return svScope(path, isWrite, _j);
       }
       return text;
     } catch (e) {
@@ -7068,6 +7124,7 @@ async function api(action, data) {
         const npoG = await sb('npo_groups?is_active=eq.true&select=stand').catch(()=>({_err:true}));
         if (Array.isArray(npoG)) npoG.forEach(g => String(g.stand||'').split(',').map(x => x.trim()).filter(Boolean).forEach(x => { if (!stands.includes(x)) stands.push(x); }));
       }
+      if (!data.stand && svIsScopedUser() && state._svOther && state._svOther.size) stands = stands.filter(x => !state._svOther.has(x));
       // A directly selected stand must get its own status object even when
       // there is no schedule row today. Otherwise "nothing completed" can
       // look like the previous stand because the client receives no row.

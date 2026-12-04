@@ -4,6 +4,16 @@ Builds are tagged in `index.html` as `BUILD_TAG` and shown on the login
 screen footer. Newest first. Dates are the build date, not necessarily
 the deploy date — always verify the tag on the live site after deploying.
 
+## 2026-12-04-fix-188 · supervisors see only their own venue on two-venue days
+
+- When today's schedule has stands at two venues (e.g. football at Mountain America Stadium
+  and volleyball at DFA), a Concessions Supervisor only sees the stands at the venue they are
+  scheduled at: All Stands Live, Stand Status, Team by Stand, requests, transfers, chat.
+- Read-side only: other-venue rows are left out of what the supervisor's screens load;
+  nothing is written or deleted. One venue today = no change. Managers, admins, leads
+  (including multi-stand leads) and warehouse are unchanged.
+- Undo = fix-187 zip.
+
 ## 2026-11-30-fix-187 · back buttons on iPhone, golf cart access list, warehouse look
 
 - Back buttons: on the installed iPhone app the redesigned inner screens (Checks, Requests,
