@@ -4,6 +4,18 @@ Builds are tagged in `index.html` as `BUILD_TAG` and shown on the login
 screen footer. Newest first. Dates are the build date, not necessarily
 the deploy date — always verify the tag on the live site after deploying.
 
+## 2026-12-04-fix-190 · Premium closer to the mockups
+
+- Check-in rows: ✓ / ✕ / ⋯ — Move and Rate moved into the ⋯ menu (same actions); rated people
+  get a "Rated good / Needs work" tag; shift times no longer cut off.
+- Location groups: pin icon + mini progress bar.
+- Bottle Tracker: one card per tab with a title, short help and numbered steps; Read number and
+  the type-a-number box side by side under the scan tile (Pink/Green roll chips kept);
+  "Saved on this phone · All sent" card at the bottom (waiting/failed scans still show on top).
+- Employee: "Checked in <time>" chip and real role/shift from today's Premium schedule; teammates
+  show their real role. Sellers get a brown "Sell a bottle" card on the home screen.
+- Same saves and data as before. Undo = fix-189 zip.
+
 ## 2026-12-04-fix-189 · Premium + Bottle Tracker new look (mockups)
 
 - Premium home: "Premium / Hi <name>" header, dark-brown game-day card, Bottle Tracker card

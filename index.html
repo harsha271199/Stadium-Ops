@@ -2650,6 +2650,51 @@
   /* camera screens: keep the top text and Done clear of the clock / home bar */
   #bt-scan > div:first-child{padding-top:calc(10px + env(safe-area-inset-top))!important}
   #bt-scan > div:last-child{padding-bottom:calc(12px + env(safe-area-inset-bottom))!important}
+
+  /* fix-190: Premium polish */
+  #prem-checkin-list .prem-row{display:flex;align-items:center}
+  #prem-checkin-list .prem-row-info{flex:1;min-width:0}
+  #prem-checkin-list .prem-row-meta{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.3}
+  #prem-checkin-list .prem-row-actions{display:flex;gap:8px;flex-shrink:0}
+  #prem-checkin-list .pm-more-btn{font-size:20px!important;letter-spacing:1px;color:var(--text)}
+  .pm-more{display:none;gap:8px;padding:0 0 10px;flex-wrap:wrap}
+  .pm-more.open{display:flex}
+  .pm-more button{display:flex;align-items:center;gap:8px;flex:1 1 160px;min-height:44px;border-radius:12px;border:1px solid var(--border-strong);background:var(--bg-card);color:var(--text);font-weight:800;font-size:14px;font-family:inherit;padding:0 12px;cursor:pointer}
+  .pm-fbtag{display:inline-block;margin-left:6px;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;vertical-align:2px;background:#E8F5EC;color:#166534}
+  .pm-fbtag.bad{background:#FBE7EA;color:#9B0E24}
+  #prem-checkin-list .prem-loc-head .pm-pin{flex:none!important;width:34px;height:34px;min-width:34px;border-radius:10px;background:rgba(107,78,22,.12);color:var(--pm-br);display:flex;align-items:center;justify-content:center}
+  #prem-checkin-list .prem-loc-head .pm-gname{flex:1;min-width:0}
+  #prem-checkin-list .prem-loc-head .pm-gname b{display:block;font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #prem-checkin-list .pm-gbar{display:block;height:5px;border-radius:999px;background:rgba(107,78,22,.15);margin-top:6px;max-width:150px;overflow:hidden}
+  #prem-checkin-list .pm-gbar i{display:block;height:100%;background:#16A34A;border-radius:999px}
+  /* Bottle Tracker cards */
+  html body #bt-overlay .bt-wrap{display:flex;flex-direction:column}
+  html body #bt-overlay #bt-outbox.ok{order:9}
+  html body #bt-overlay .bt-h2{font-size:18px;font-weight:800;margin:0 0 4px}
+  html body #bt-overlay .bt-help{font-size:14px;color:var(--text-2);line-height:1.45;margin:0 0 12px}
+  html body #bt-overlay .bt-steps{counter-reset:bts}
+  html body #bt-overlay .bt-panel > .form-label{text-transform:none;letter-spacing:0;font-size:14px;font-weight:800;color:var(--text);margin:12px 0 6px}
+  html body #bt-overlay .bt-steps > .form-label::before{counter-increment:bts;content:counter(bts) " · "}
+  html body #bt-overlay .bt-or{margin-top:10px;padding-top:0;border-top:0}
+  html body #bt-overlay .bt-typerow{display:grid;grid-template-columns:auto 1fr;gap:8px}
+  html body #bt-overlay .bt-readbtn{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;width:auto;min-height:52px;padding:0 12px;border-radius:14px;border:1.5px solid #F9A8D4;background:var(--bg-card);color:var(--text);font-size:14px;font-weight:800;white-space:nowrap}
+  html body #bt-overlay .bt-typebox{display:flex;align-items:center;border:1px solid var(--border-strong);border-radius:14px;background:var(--bg-card);overflow:hidden;min-height:52px}
+  html body #bt-overlay .bt-typebox input{flex:1;min-width:0;border:0!important;margin:0!important;background:transparent;font-size:16px;font-weight:700;padding:0 12px;min-height:50px;box-shadow:none!important;border-radius:0}
+  html body #bt-overlay .bt-typebox button{margin:0 4px 0 0;width:auto;min-height:42px;padding:0 14px;border-radius:10px;font-weight:800;font-size:14px}
+  html body #bt-overlay .bt-roll{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:10px 0 0;font-size:13px;font-weight:700;color:var(--text-2)}
+  html body #bt-overlay .bt-roll:empty{display:none}
+  html body #bt-overlay .bt-hint{font-size:13px;color:var(--text-2);line-height:1.4;margin:8px 0 0}
+  html body #bt-overlay .bt-sync{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;background:var(--bg-card);border:1px solid var(--border);border-radius:18px;padding:14px 16px;margin:4px 0 16px}
+  html body #bt-overlay .bt-sync b{display:block;font-size:15px;font-weight:800}
+  html body #bt-overlay .bt-sync small{display:block;font-size:13px;color:var(--text-2);margin-top:2px;line-height:1.35}
+  html body #bt-overlay .bt-sync-ok{flex-shrink:0;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;background:#E8F5EC;color:#166534}
+  /* employee + seller home */
+  .pm-loc .pm-loc-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .pm-in{font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;background:#E8F5EC;color:#166534;white-space:nowrap}
+  .pm-in.no{background:var(--bg-elevated);color:var(--text-2)}
+  #prem-bottles-btn.pm-sell{background:#6B4E16!important;border-color:#6B4E16!important;color:#fff}
+  #prem-bottles-btn.pm-sell .pm-bt-ic{background:rgba(255,255,255,.16);color:#fff}
+  #prem-bottles-btn.pm-sell .pm-bt-s,#prem-bottles-btn.pm-sell .pm-bt-chev{color:rgba(255,255,255,.85)}
 </style>
 </head>
 <body>
@@ -5630,7 +5675,7 @@
     Date.prototype[fn]=function(loc,opt){opt=Object.assign({timeZone:'America/Phoenix'},opt||{});return orig.call(this,loc,opt);};
   });
 })();
-const BUILD_TAG = '2026-12-04-fix-189';
+const BUILD_TAG = '2026-12-04-fix-190';
 const state = {
   user: null,
   attendance: 'not_started',
@@ -26824,7 +26869,8 @@ window.addEventListener('online', () => btFlushOutbox());
 function btRenderOutbox() {
   const el = document.getElementById('bt-outbox'); if (!el) return;
   const q = btOutbox(), wait = q.filter(o => !o.failed), bad = q.filter(o => o.failed);
-  if (!q.length) { el.innerHTML = ''; return; }
+  el.classList.toggle('ok', !q.length);
+  if (!q.length) { el.innerHTML = '<div class="bt-sync"><div><b>Saved on this phone</b><small>If the signal drops, scans wait here and send by themselves.</small></div><span class="bt-sync-ok">All sent</span></div>'; return; }
   el.innerHTML = (wait.length ? '<div style="padding:8px 10px;border-radius:10px;background:rgba(245,158,11,.12);color:#92400E;font-size:12px;font-weight:700;margin-bottom:6px">⏳ ' + wait.length + ' scan' + (wait.length === 1 ? '' : 's') + ' saved on this phone, waiting for signal — keep the app open. <a href="#" onclick="btFlushOutbox();return false">Send now</a></div>' : '') +
     (bad.length ? '<div style="padding:8px 10px;border-radius:10px;background:rgba(220,38,38,.1);color:#B91C1C;font-size:12px;margin-bottom:6px"><b>⚠️ ' + bad.length + ' need attention</b>' + bad.map(o => '<div style="margin-top:4px;border-top:1px solid rgba(220,38,38,.2);padding-top:4px">' + escapeHtml(o.failed) + ' <a href="#" onclick="btRetryFailed(\'' + o.id + '\');return false">🔁 Try again</a> · <a href="#" onclick="btDismissFailed(\'' + o.id + '\');return false">OK, checked</a></div>').join('') + '</div>' : '');
 }
@@ -26949,12 +26995,13 @@ function btTab(t) {
 function btNumberBox(action, label) {
   // Tag: rolls that are switched on. Empty / Look up: every roll (old bottles still come back).
   const cols = [...new Set(btAllRolls().filter(r => action !== 'btSaveTag' || btRollActive(r)).map(r => r.color).filter(Boolean))];
-  const chips = cols.length > 1 ? '<div style="display:flex;gap:6px;align-items:center;margin:4px 0 6px;font-size:12px;flex-wrap:wrap">Roll: ' + cols.concat(['Any']).map(c => '<button class="chip' + ((_bt.color || 'Any') === c ? ' selected' : '') + '" style="padding:6px 12px;font-weight:800' + ';border-color:' + btRollCss(c) + '" onclick="_bt.color=\'' + c + '\';document.querySelectorAll(\'#bt-rollchips .chip\').forEach(b=>b.classList.toggle(\'selected\',b===this))">' + c + '</button>').join('') + '</div>' : '';
-  return '<div class="bt-scanrow" style="display:flex;gap:6px;margin:6px 0 10px"><button class="btn btn-primary bt-scanbtn" style="margin:0" onclick="btScan(\'' + action + '\')"><span class="bt-scan-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3M7 12h10"/></svg></span><b>Tap to scan the barcode</b><small>Beeps on each scan · keeps the camera open</small></button>' +
-    '<button class="btn btn-ghost" style="margin:0;flex:2;font-size:13px;padding:10px 6px;font-weight:800;border-color:#F9A8D4" onclick="btReadNumber(\'' + action + '\')">Read number<br><span style=\'font-size:10px;font-weight:600\'>sticker, no barcode</span></button></div>' +
-    '<div class="bt-or"><label class="form-label" style="margin-top:0">…or type the sticker number — last 3 digits is enough (pick the roll)</label><div id="bt-rollchips">' + chips + '</div>' +
-    '<div style="display:flex;gap:6px"><input class="form-input" id="bt-no" inputmode="numeric" autocomplete="off" placeholder="Number on the sticker" style="flex:1;margin:0;font-size:18px;font-weight:800;letter-spacing:1px" onkeydown="if(event.key===\'Enter\')' + action + '()">' +
-    '<button class="btn btn-ghost" style="width:auto;margin:0;padding:0 16px;font-weight:800" onclick="' + action + '()">' + label + '</button></div></div>' +
+  const chips = cols.length > 1 ? '<span>Roll:</span>' + cols.concat(['Any']).map(c => '<button class="chip' + ((_bt.color || 'Any') === c ? ' selected' : '') + '" style="padding:6px 12px;font-weight:800' + ';border-color:' + btRollCss(c) + '" onclick="_bt.color=\'' + c + '\';document.querySelectorAll(\'#bt-rollchips .chip\').forEach(b=>b.classList.toggle(\'selected\',b===this))">' + c + '</button>').join('') : '';
+  return '<div class="bt-scanrow" style="display:flex;gap:6px;margin:6px 0 10px"><button class="btn btn-primary bt-scanbtn" style="margin:0" onclick="btScan(\'' + action + '\')"><span class="bt-scan-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3M7 12h10"/></svg></span><b>Tap to scan the barcode</b><small>Beeps on each scan · keeps the camera open</small></button></div>' +
+    '<div class="bt-or"><div class="bt-typerow"><button class="btn bt-readbtn" onclick="btReadNumber(\'' + action + '\')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Read number</button>' +
+    '<div class="bt-typebox"><input class="form-input" id="bt-no" inputmode="numeric" autocomplete="off" placeholder="Type number" onkeydown="if(event.key===\'Enter\')' + action + '()">' +
+    '<button class="btn btn-primary" onclick="' + action + '()">' + label + '</button></div></div>' +
+    '<div id="bt-rollchips" class="bt-roll">' + chips + '</div>' +
+    '<div class="bt-hint">No Dymo label yet? \u201cRead number\u201d reads the sticker with the camera. Typing? The last 3 digits is enough' + (chips ? ' \u2014 pick the roll' : '') + '.</div></div>' +
     '<div id="bt-pick" style="margin-top:6px"></div><div id="bt-msg" style="margin-top:10px"></div>';
 }
 // Bottle: pick from the managers' list (⚙️ Setup). "Other" types a new
@@ -26974,10 +27021,10 @@ function btPickBottle(v) {
 }
 function btRenderTag() {
   const body = document.getElementById('bt-body');
-  body.innerHTML = '<div class="notice info">1) Pick where the bottles go and which bottle. 2) Stick the labels on. 3) Scan them one after another — each beep is saved.</div>' +
-    '<div class="bt-panel"><label class="form-label" style="margin-top:0">Location</label><select class="form-input" id="bt-loc" onchange="_bt.loc=this.value"><option value="">Pick location…</option>' +
+  body.innerHTML = '<div class="bt-panel bt-steps"><div class="bt-h2">Tag new bottles</div><div class="bt-help">Pick where and which bottle once, then scan every label in a row. Each beep is saved.</div><label class="form-label">Location</label><select class="form-input" id="bt-loc" onchange="_bt.loc=this.value"><option value="">Pick location…</option>' +
       _bt.locs.map(l => '<option' + (l === _bt.loc ? ' selected' : '') + '>' + escapeHtml(l) + '</option>').join('') + '</select>' +
     btBottlePicker() +
+    '<label class="form-label">Stick the labels on, then scan one after another</label>' +
     btNumberBox('btSaveTag', 'Save') + '</div>' +
     '<div id="bt-session"></div>';
   btRenderSession();
@@ -27045,10 +27092,9 @@ async function btSaveTag(code, opt) {
 }
 // 🚚 Move open bottles between locations (Premium Warehouse → a suite, bar…).
 function btRenderMove() {
-  document.getElementById('bt-body').innerHTML = '<div class="notice info">Moving bottles? Pick where they are going, then scan each sticker. Every move is kept in the bottle\'s history.</div>' +
-    '<div class="bt-panel"><label class="form-label" style="margin-top:0">Move to</label><select class="form-input" id="bt-move-to" onchange="_bt.moveTo=this.value"><option value="">Pick location…</option>' +
+  document.getElementById('bt-body').innerHTML = '<div class="bt-panel bt-steps"><div class="bt-h2">Move bottles</div><div class="bt-help">Pick where they are going, then scan each sticker. Every move is kept in the bottle\'s history.</div><label class="form-label">Move to</label><select class="form-input" id="bt-move-to" onchange="_bt.moveTo=this.value"><option value="">Pick location…</option>' +
       btAllLocs().map(l => '<option' + (l === _bt.moveTo ? ' selected' : '') + '>' + escapeHtml(l) + '</option>').join('') + '</select>' +
-    btNumberBox('btMoveBottle', 'Move') + '</div><div id="bt-session"></div>';
+    '<label class="form-label">Scan each bottle</label>' + btNumberBox('btMoveBottle', 'Move') + '</div><div id="bt-session"></div>';
   btRenderSession();
 }
 // Premium Warehouse is a real place bottles sit, so it is a Move/Sell choice too.
@@ -27084,10 +27130,9 @@ function btRenderSell() {
   const mine = btIsSeller();
   if (mine && !_bt.sellOk) { body.innerHTML = '<div class="notice" style="color:#B91C1C;font-weight:700">Bottle selling is not switched on for you today. Ask your Premium Manager to turn it on in Bottle Tracker → 💵 Sell.</div>'; return; }
   body.innerHTML = (mine ? '' : '<div id="bt-sellers" style="margin-bottom:12px"></div>') +
-    '<div class="notice info">Guest bought a whole bottle? Pick where it was sold, then scan the bottle\'s sticker. It is recorded as SOLD (not empty).</div>' +
-    '<div class="bt-panel"><label class="form-label" style="margin-top:0">Sold at</label><select class="form-input" id="bt-sell-loc" onchange="_bt.sellLoc=this.value"><option value="">Pick location…</option>' +
+    '<div class="bt-panel bt-steps"><div class="bt-h2">Sell a bottle</div><div class="bt-help">Guest bought a whole bottle? Pick where it was sold, then scan it. It is saved as sold, not empty.</div><label class="form-label">Sold at</label><select class="form-input" id="bt-sell-loc" onchange="_bt.sellLoc=this.value"><option value="">Pick location…</option>' +
       [...new Set((_bt.sellLoc ? [_bt.sellLoc] : []).concat(btAllLocs()))].map(l => '<option' + (l === _bt.sellLoc ? ' selected' : '') + '>' + escapeHtml(l) + '</option>').join('') + '</select>' +
-    btNumberBox('btMarkSold', 'Sold') + '</div><div id="bt-session"></div>';
+    '<label class="form-label">Scan the bottle</label>' + btNumberBox('btMarkSold', 'Sold') + '</div><div id="bt-session"></div>';
   btRenderSession();
   if (!mine) btRenderSellers();
 }
@@ -27216,7 +27261,7 @@ async function btSellersAdd() {
   btRenderSellers();
 }
 function btRenderEmpty() {
-  document.getElementById('bt-body').innerHTML = '<div class="notice info">Empty bottles came back? Scan each sticker, then peel it off. Each beep is saved.</div>' + '<div class="bt-panel">' + btNumberBox('btMarkEmpty', 'Empty') + '</div><div id="bt-session"></div>';
+  document.getElementById('bt-body').innerHTML = '<div class="bt-panel"><div class="bt-h2">Empty bottles</div><div class="bt-help">Empty bottles came back? Scan each sticker, then peel it off. Each beep is saved.</div>' + btNumberBox('btMarkEmpty', 'Empty') + '</div><div id="bt-session"></div>';
   btRenderSession();
 }
 async function btMarkEmpty(code) {
@@ -27910,6 +27955,19 @@ function btStopScan() {
 let _premLocations = [];
 
 // fix-189: Premium header ("Premium / Hi <first>"), bottle chips, check-in chip counts. Display only.
+// fix-190: row ⋯ menu + today's Premium schedule for the employee home (read only).
+function pmRowMore(id) {
+  const el = document.getElementById('pm-more-' + id); if (!el) return;
+  const open = !el.classList.contains('open');
+  document.querySelectorAll('.pm-more.open').forEach(x => x.classList.remove('open'));
+  if (open) el.classList.add('open');
+}
+async function pmTodayRows() {
+  try {
+    const rows = await sb('premium_schedule?event_date=eq.' + localISODate() + '&select=employee_id,role_title,location_name,status,checked_in_at,start_time,end_time');
+    return Array.isArray(rows) ? rows : [];
+  } catch (e) { return []; }
+}
 function pmHeaderSync(role) {
   const scr = document.getElementById('screen-premium'); if (!scr) return;
   let h = document.getElementById('pm-top');
@@ -27923,6 +27981,12 @@ function pmHeaderSync(role) {
   const first = nm.includes(',') ? nm.split(',')[1].trim().split(' ')[0] : nm.split(' ')[0];
   document.getElementById('pm-hi').textContent = 'Hi ' + (first || 'there');
   document.getElementById('pm-kicker').textContent = role === 'premium_manager' ? 'Premium manager' : 'Premium';
+  const bb = document.getElementById('prem-bottles-btn');
+  if (bb && role === 'premium_seller') {
+    bb.classList.add('pm-sell');
+    const tt = bb.querySelector('.pm-bt-t'), ss = bb.querySelector('.pm-bt-s'), ch = bb.querySelector('.pm-chips');
+    if (tt) tt.textContent = 'Sell a bottle'; if (ss) ss.textContent = 'Selling is switched on for you today'; if (ch) ch.innerHTML = '';
+  }
 }
 async function pmBottleChips() {
   const el = document.getElementById('pm-bt-chips'); if (!el) return;
@@ -28109,16 +28173,16 @@ function premiumRenderCheckinsList() {
       const g = premRoleGroupName(r), head = g !== lastGrp ? '<div style="font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--asu-maroon);margin:8px 2px 3px">' + escapeHtml(g) + '</div>' : ''; lastGrp = g;
       return head + '<div class="prem-row ' + cls + '" id="prem-row-' + r.id + '">' +
         '<div class="prem-row-info">' +
-          '<div class="prem-row-name">' + escapeHtml(r.worker_name) + (r.is_walkin ? ' <span style="font-size:9px;color:var(--aramark-red);font-weight:800">WALK-IN</span>' : '') + '</div>' +
+          '<div class="prem-row-name">' + escapeHtml(r.worker_name) + (_premFbDone[r.id] ? '<span class="pm-fbtag' + (_premFbDone[r.id] === 'good' ? '' : ' bad') + '">' + (_premFbDone[r.id] === 'good' ? 'Rated good' : 'Needs work') + '</span>' : '') + (r.is_walkin ? ' <span style="font-size:9px;color:var(--aramark-red);font-weight:800">WALK-IN</span>' : '') + '</div>' +
           '<div class="prem-row-meta">' + escapeHtml(r.role_title || '') + (r.start_time ? ' · ' + escapeHtml(r.start_time) + '–' + escapeHtml(r.end_time || '') : '') + '</div>' +
         '</div>' +
         '<div class="prem-row-actions">' +
           '<button class="prem-status-btn p' + (r.status === 'present' ? ' on' : '') + '" onclick="premiumSetCheckin(' + r.id + ',\'present\')" aria-label="Present">✓</button>' +
           '<button class="prem-status-btn a' + (r.status === 'absent' ? ' on' : '') + '" onclick="premiumSetCheckin(' + r.id + ',\'absent\')" aria-label="Absent">✕</button>' +
-          '<button class="prem-move-btn" onclick="premiumToggleMoveRow(' + r.id + ')" aria-label="Move">↔</button>' +
-          '<button class="prem-move-btn' + (_premFbDone[r.id] ? ' fb-done' : '') + '" onclick="premiumToggleFb(' + r.id + ')" aria-label="Feedback">' + (_premFbDone[r.id] === 'good' ? '👍' : _premFbDone[r.id] ? '👎' : '⭐') + '</button>' +
+          '<button class="prem-move-btn pm-more-btn" onclick="pmRowMore(' + r.id + ')" aria-label="More: move or rate">⋯</button>' +
         '</div>' +
       '</div>' +
+      '<div class="pm-more" id="pm-more-' + r.id + '"><button onclick="pmRowMore(' + r.id + ');premiumToggleMoveRow(' + r.id + ')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>Move to another location</button><button onclick="pmRowMore(' + r.id + ');premiumToggleFb(' + r.id + ')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>' + (_premFbDone[r.id] ? 'Rated · change' : 'Rate this shift') + '</button></div>' +
       '<div class="prem-move-row prem-fb-row" id="prem-fb-' + r.id + '">' +
         '<button class="btn btn-ghost" id="prem-fb-good-' + r.id + '" onclick="premiumFbRate(' + r.id + ',\'good\')" style="width:auto;padding:6px 10px;font-size:12px;margin:0 6px 0 0">👍 Good</button>' +
         '<button class="btn btn-ghost" id="prem-fb-bad-' + r.id + '" onclick="premiumFbRate(' + r.id + ',\'needs_improvement\')" style="width:auto;padding:6px 10px;font-size:12px;margin:0">👎 Needs work</button>' +
@@ -28131,7 +28195,7 @@ function premiumRenderCheckinsList() {
     }).join('');
     return '<div class="prem-loc-group' + (isOpen ? ' open' : '') + '" id="prem-group-' + escapeAttr(loc).replace(/[^a-zA-Z0-9]/g,'_') + '">' +
       '<div class="prem-loc-head" onclick="premiumToggleGroup(\'' + loc.replace(/'/g, "\\'") + '\')">' +
-        '<span>' + escapeHtml(loc) + '</span>' +
+        '<span class="pm-pin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="pm-gname"><b>' + escapeHtml(loc) + '</b><span class="pm-gbar"><i style="width:' + (all.length ? Math.round(presentCount / all.length * 100) : 0) + '%"></i></span></span>' +
         '<span class="prem-loc-count' + (presentCount === all.length ? ' done' : '') + '">' + presentCount + '/' + all.length + '</span>' +
       '</div>' +
       '<div class="prem-loc-body">' + rowsHtml + '</div>' +
@@ -28374,12 +28438,17 @@ async function premiumRenderRoster(isMgr) {
   if (subEl) subEl.textContent = myLocations.length ? myLocations.join(', ') : 'No location assigned yet — ask your Premium Manager.';
   rows = myLocations.length ? rows.filter(r => (r.locations || []).some(l => myLocations.includes(l))) : [];
   if (card) card.classList.add('pm-plain');
-  const locCard = '<div class="pm-loc"><small>Your location' + (myLocations.length === 1 ? '' : 's') + ' today</small><b>' + escapeHtml(myLocations.length ? myLocations.join(', ') : 'Not assigned yet') + '</b><span>' + escapeHtml(myLocations.length ? premiumRoleLabel(state.staffAccount && state.staffAccount.role) : 'Ask your Premium Manager to assign you.') + '</span></div>';
+  const today = await pmTodayRows();
+  const meRow = today.find(x => String(x.employee_id) === String(myId));
+  const inChip = meRow ? (meRow.status === 'present' ? '<span class="pm-in">Checked in' + (meRow.checked_in_at ? ' ' + new Date(meRow.checked_in_at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '') + '</span>' : '<span class="pm-in no">Not checked in yet</span>') : '';
+  const roleOf = (id, fallbackRole) => { const s = today.find(x => String(x.employee_id) === String(id)); return s && s.role_title ? s.role_title : premiumRoleLabel(fallbackRole); };
+  const myLine = meRow ? [meRow.role_title, meRow.start_time ? meRow.start_time + '–' + (meRow.end_time || '') : ''].filter(Boolean).join(' · ') : premiumRoleLabel(state.staffAccount && state.staffAccount.role);
+  const locCard = '<div class="pm-loc"><div class="pm-loc-top"><small>Your location' + (myLocations.length === 1 ? '' : 's') + ' today</small>' + inChip + '</div><b>' + escapeHtml(myLocations.length ? myLocations.join(', ') : 'Not assigned yet') + '</b><span>' + escapeHtml(myLocations.length ? myLine : 'Ask your Premium Manager to assign you.') + '</span></div>';
   const mates = rows.filter(r => String(r.employee_id) !== String(myId));
   if (!mates.length) { el.innerHTML = locCard; return; }
   el.innerHTML = locCard + '<div class="pm-team"><h3>Also covering ' + escapeHtml(myLocations.join(', ')) + '</h3>' + mates.map(r => {
     const nm = whDisp(r.name || r.employee_id), ini = nm.split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
-    return '<div class="pm-mate"><span class="pm-av">' + escapeHtml(ini) + '</span><div><b>' + escapeHtml(nm) + '</b><small>' + escapeHtml(premiumRoleLabel(r.role)) + '</small></div></div>';
+    return '<div class="pm-mate"><span class="pm-av">' + escapeHtml(ini) + '</span><div><b>' + escapeHtml(nm) + '</b><small>' + escapeHtml(roleOf(r.employee_id, r.role)) + '</small></div></div>';
   }).join('') + '</div>';
 }
 
