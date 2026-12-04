@@ -4,6 +4,18 @@ Builds are tagged in `index.html` as `BUILD_TAG` and shown on the login
 screen footer. Newest first. Dates are the build date, not necessarily
 the deploy date — always verify the tag on the live site after deploying.
 
+## 2026-12-04-fix-189 · Premium + Bottle Tracker new look (mockups)
+
+- Premium home: "Premium / Hi <name>" header, dark-brown game-day card, Bottle Tracker card
+  with live "open / sold today" chips, Check-ins with counts on the filter chips and a
+  green/red progress bar, cream location groups, square ✓ / ✕ buttons. Employees see
+  "Your location today" and "Also covering".
+- Bottle Tracker: back-chevron header, pill tabs, dark "Tap to scan the barcode" tile.
+- Fixes: Bottle Tracker Close/back sat under the iPhone clock; the scanner's Done button sat
+  in the iPhone home-bar area. Both now clear.
+- Unchanged on purpose: roll colours (Pink/Green), the pink Read-number button and frame,
+  scanner, Dymo labels, saves, offline queue, sell access, CSV/PDF. Undo = fix-188 zip.
+
 ## 2026-12-04-fix-188 · supervisors see only their own venue on two-venue days
 
 - When today's schedule has stands at two venues (e.g. football at Mountain America Stadium
