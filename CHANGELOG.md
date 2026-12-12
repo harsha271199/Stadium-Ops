@@ -4,6 +4,23 @@ Builds are tagged in `index.html` as `BUILD_TAG` and shown on the login
 screen footer. Newest first. Dates are the build date, not necessarily
 the deploy date — always verify the tag on the live site after deploying.
 
+## 2026-12-12-fix-191 · Yellow Dog download splits restocks by time
+
+- Every restock, Force Restock, undo and stand-to-stand transfer is placed by its time against
+  that stand's own Count In and Count Out:
+  - **Before Count In** → new **Restock (before Count In)** column. Already inside Count In, so it
+    goes only in Yellow Dog's Restock column (feeds Expected Count In), never added again.
+  - **During the game** → **Manual Restock** (warehouse / Force Restock) or S to S In / Out.
+  - **After Count Out** → new **After Count Out (next game)** column, left out of this game.
+- Undone Force Restocks are subtracted (before, +2 → undo → +3 showed 5).
+- Sold in the app report uses only what moved during the game. 12/08 DFA 111: Bucket 160oz
+  showed 149 sold (34 delivered before Count In counted twice); now 115.
+- Copy-paste screen: new Restock / Manual / After Out columns and two copy buttons
+  (Restock, Manual Restock). The existing Count In · Waste · Count Out copy is unchanged.
+- Inventory CSV and the on-screen inventory table show the same before / after columns.
+- No change to counting, restocking or expected counts — report and downloads only.
+- Checked against live data (read only): 11/20 (undo), 11/25 (after Count Out), 12/08 (before Count In).
+
 ## 2026-12-04-fix-190 · Premium closer to the mockups
 
 - Check-in rows: ✓ / ✕ / ⋯ — Move and Rate moved into the ⋯ menu (same actions); rated people

@@ -5675,7 +5675,7 @@
     Date.prototype[fn]=function(loc,opt){opt=Object.assign({timeZone:'America/Phoenix'},opt||{});return orig.call(this,loc,opt);};
   });
 })();
-const BUILD_TAG = '2026-12-04-fix-190';
+const BUILD_TAG = '2026-12-12-fix-191';
 const state = {
   user: null,
   attendance: 'not_started',
@@ -8106,11 +8106,11 @@ async function api(action, data) {
         Promise.all(qualifyingStands.map(s => sb('stand_sheets?stand=eq.' + encodeURIComponent(s) + '&order=sort_order.asc.nullslast,id.asc&select=*')))
           .then(parts => parts.some(p => p && p._err) ? { _err: true } : [].concat(...parts)),
         sb('stock_requests?status=eq.delivered&created_at=gte.'+t0+'&created_at=lt.'+t1+'&select=*'),
-        sb('stock_ledger?game_date=eq.'+d+'&movement_type=in.(transfer_in,force_stock,stand_transfer)&select=*'),
+        sb('stock_ledger?game_date=eq.'+d+'&movement_type=in.(transfer_in,force_stock,force_stock_undo,stand_transfer)&select=*'),
         // Compatibility only for older movement rows created before game_date
         // was consistently written. New preview writes game_date on every
         // movement, so this branch naturally fades out over time.
-        sb('stock_ledger?game_date=is.null&ts=gte.'+d+'T00:00:00-07:00&ts=lt.'+next+'T00:00:00-07:00&movement_type=in.(transfer_in,force_stock,stand_transfer)&select=*'),
+        sb('stock_ledger?game_date=is.null&ts=gte.'+d+'T00:00:00-07:00&ts=lt.'+next+'T00:00:00-07:00&movement_type=in.(transfer_in,force_stock,force_stock_undo,stand_transfer)&select=*'),
         sb('stands?select=stand_name,venue'),
         sb('schedule?event_date=eq.'+d+'&is_test=neq.true&select=event_name,event_date,site,location')
       ]);
@@ -8175,19 +8175,62 @@ async function api(action, data) {
       const allLedger = []
         .concat(ledgerRows && !ledgerRows._err ? ledgerRows : [])
         .concat(legacyLedgerRows && !legacyLedgerRows._err ? legacyLedgerRows : []);
+      // fix-191: every movement is placed by its time against THIS stand's
+      // latest Count In and Count Out (a next-morning Count Out borrowed above
+      // counts too). Before Count In = already inside the Count In number;
+      // after Count Out = stock for the next game. Only what moved in between
+      // belongs to this game. No Count In saved = everything counts as during
+      // (same as before). A Count Out older than the Count In is ignored.
+      const ydWin = {};
+      entries.forEach(e => {
+        const k = String(e.stand || '').trim().toLowerCase(), tm = new Date(e.created_at).getTime();
+        if (!k || isNaN(tm)) return;
+        const w = (ydWin[k] = ydWin[k] || {});
+        if (e.phase === 'Count In') w.ci = Math.max(w.ci || 0, tm);
+        else if (e.phase === 'Count Out') w.co = Math.max(w.co || 0, tm);
+      });
+      const ydPhase = (stand, ts) => {
+        const w = ydWin[String(stand || '').trim().toLowerCase()] || {}, tm = new Date(ts).getTime();
+        if (!w.ci || isNaN(tm)) return 'during';
+        if (tm < w.ci) return 'pre';
+        if (w.co && w.co > w.ci && tm > w.co) return 'after';
+        return 'during';
+      };
+      // An undo belongs where the restock it removes was: the latest matching
+      // Force Restock (same delivery + item) at or before the undo.
+      const ydOrig = {};
+      allLedger.forEach(m => {
+        if (m.movement_type !== 'force_stock') return;
+        const k = String(m.ref_table || '') + '|' + String(m.ref_id || '') + '|' + ydItemKey(m.item_name);
+        (ydOrig[k] = ydOrig[k] || []).push(m.ts);
+      });
+      const ydUndoTs = m => {
+        const tu = new Date(m.ts).getTime();
+        const c = (ydOrig[String(m.ref_table || '') + '|' + String(m.ref_id || '') + '|' + ydItemKey(m.item_name)] || [])
+          .filter(x => new Date(x).getTime() <= tu).sort((a, b) => new Date(b) - new Date(a));
+        return c[0] || m.ts;
+      };
       allLedger.forEach(m => {
         const realStand = standKeys[(m.stand||'').trim().toLowerCase()];
         if (!realStand || !m.item_name) return;
         const it = getItem(realStand, m.item_name);
-        // Yellow Dog keeps In-Event Restocks and Stand-to-Stand transfers in separate columns.
-        if (m.movement_type === 'stand_transfer') { if (m.direction === 'out') it.s2sOut = num(it.s2sOut) + num(m.qty); else it.s2sIn = num(it.s2sIn) + num(m.qty); }
-        else if (m.direction !== 'out') it.restockIn = num(it.restockIn) + num(m.qty);
-        if (m.direction === 'out') {
+        const isUndo = m.movement_type === 'force_stock_undo';
+        const isS2S = m.movement_type === 'stand_transfer';
+        const ph = ydPhase(realStand, isUndo ? ydUndoTs(m) : m.ts);
+        const q = num(m.qty), sq = m.direction === 'out' ? -q : q;
+        if (it.restockIn === undefined) it.restockIn = 0;
+        if (ph === 'pre') it.preRestock = num(it.preRestock) + sq;
+        else if (ph === 'after') it.afterCountOut = num(it.afterCountOut) + sq;
+        // Yellow Dog keeps In-Event (manual) restocks and Stand-to-Stand transfers in separate columns.
+        else if (isS2S) { if (m.direction === 'out') it.s2sOut = num(it.s2sOut) + q; else it.s2sIn = num(it.s2sIn) + q; }
+        else it.restockIn = num(it.restockIn) + sq;
+        // Sold math: only movement during the game (Count In / Count Out already hold the rest).
+        if (isS2S && m.direction === 'out') {
           it._ledgerOutSeen = true;
-          it._ledgerOut = num(it._ledgerOut) + num(m.qty);
+          it._ledgerOut = num(it._ledgerOut) + (ph === 'during' ? q : 0);
         } else {
           it._ledgerInSeen = true;
-          it._ledgerIn = num(it._ledgerIn) + num(m.qty);
+          it._ledgerIn = num(it._ledgerIn) + (ph === 'during' ? sq : 0);
         }
       });
 
@@ -16187,12 +16230,14 @@ function renderMgrInventory() {
     html += '<thead><tr style="background:var(--bg-elevated);text-align:left">';
     html += '<th style="padding:6px;font-weight:600">Item</th>';
     html += '<th style="padding:6px;font-weight:600;text-align:right">Exp Start</th>';
+    html += '<th style="padding:6px;font-weight:600;text-align:right" title="Delivered before Count In — already inside Count In">Pre-game</th>';
     html += '<th style="padding:6px;font-weight:600;text-align:right">Count In</th>';
     html += '<th style="padding:6px;font-weight:600;text-align:right">+In</th>';
     html += '<th style="padding:6px;font-weight:600;text-align:right;color:#2563EB">📦 Deliv</th>';
     html += '<th style="padding:6px;font-weight:600;text-align:right">−Out</th>';
     html += '<th style="padding:6px;font-weight:600;text-align:right">Waste</th>';
     html += '<th style="padding:6px;font-weight:600;text-align:right">Count Out</th>';
+    html += '<th style="padding:6px;font-weight:600;text-align:right" title="Delivered after Count Out — next game">After Out</th>';
     html += '<th style="padding:6px;font-weight:600;text-align:right;color:var(--aramark-red)">Sold</th>';
     html += '</tr></thead><tbody>';
     s.items.forEach(function(it) {
@@ -16200,6 +16245,7 @@ function renderMgrInventory() {
       html += '<tr style="border-bottom:1px solid var(--border)' + counted + '">';
       html += '<td data-label="Item" style="padding:6px">' + escapeHtml(it.itemName) + '<div style="font-size:10px;color:var(--text-3)">' + escapeHtml(it.unit) + ' · ' + escapeHtml(it.pack) + '</div></td>';
       html += '<td data-label="Exp Start" style="padding:6px;text-align:right">' + escapeHtml(it.expStart) + '</td>';
+      html += '<td data-label="Pre-game" style="padding:6px;text-align:right;color:var(--text-2)">' + (it.preRestock || '') + '</td>';
       html += '<td data-label="Count In" style="padding:6px;text-align:right;font-weight:600">' + (it.countIn || '—') + '</td>';
       html += '<td data-label="+In" style="padding:6px;text-align:right">' + (it.transferIn || '') + '</td>';
       var gapWarn = it.transferGap ? ' title="Gap: delivered ' + it.delivered + ' but Transfer IN says ' + (it.transferIn || 0) + '" style="padding:6px;text-align:right;color:#DC2626;font-weight:700"' : ' style="padding:6px;text-align:right;color:#2563EB"';
@@ -16207,6 +16253,7 @@ function renderMgrInventory() {
       html += '<td data-label="−Out" style="padding:6px;text-align:right">' + (it.transferOut || '') + '</td>';
       html += '<td data-label="Waste" style="padding:6px;text-align:right">' + (it.waste || '') + '</td>';
       html += '<td data-label="Count Out" style="padding:6px;text-align:right;font-weight:600">' + (it.countOut || '—') + '</td>';
+      html += '<td data-label="After Out" style="padding:6px;text-align:right;color:var(--text-3)">' + (it.afterCountOut || '') + '</td>';
       html += '<td data-label="Sold" style="padding:6px;text-align:right;color:var(--aramark-red);font-weight:600">' + (it.sold !== undefined ? it.sold : '') + '</td>';
       html += '</tr>';
     });
@@ -16225,7 +16272,7 @@ function toggleStandInv(idx) {
 function exportInvCSV() {
   const data = state.mgrInvData;
   if (!data || !data.stands) return toast('Load inventory first', 'error');
-  let csv = 'Stand,Item,Unit,Pack,Exp Start,Count In,Transfer In,Delivered (Stock Req),Transfer Gap,Transfer Out,Waste,Count Out,Sold,Variance\n';
+  let csv = 'Stand,Item,Unit,Pack,Exp Start,Restock before Count In (already in Count In),Count In,Transfer In (during game),Delivered (Stock Req),Transfer Gap,Transfer Out (during game),Waste,Count Out,After Count Out (next game),Sold,Variance\n';
   data.stands.forEach(function(s) {
     let addonHeaderShown = false;
     s.items.forEach(function(it) {
@@ -16238,7 +16285,7 @@ function exportInvCSV() {
         csv += '"— ADDED AFTER ORIGINAL SHEET — not part of the official numbered items below —"\n';
         addonHeaderShown = true;
       }
-      const row = [s.stand, it.itemName, it.unit, it.pack, it.expStart, it.countIn, it.transferIn, (it.delivered || ''), (it.transferGap || ''), it.transferOut, it.waste, it.countOut, (it.sold !== undefined ? it.sold : ''), (it.variance !== undefined ? it.variance : '')];
+      const row = [s.stand, it.itemName, it.unit, it.pack, it.expStart, (it.preRestock || ''), it.countIn, it.transferIn, (it.delivered || ''), (it.transferGap || ''), it.transferOut, it.waste, it.countOut, (it.afterCountOut || ''), (it.sold !== undefined ? it.sold : ''), (it.variance !== undefined ? it.variance : '')];
       csv += row.map(function(v) { 
         const s = String(v == null ? '' : v); 
         return s.indexOf(',') >= 0 || s.indexOf('"') >= 0 ? '"' + s.replace(/"/g,'""') + '"' : s; 
@@ -16491,7 +16538,7 @@ function ydPasteOpen(idx) {
     '<button class="btn btn-ghost" style="margin:4px 0 0" onclick="ydOrderSave(\'' + tab + '\')">Save order</button></details>';
   const tbl = (head, rows) => '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th style="' + th + ';text-align:left">#</th><th style="' + th + ';text-align:left">Description</th>' + head + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
   const n = (i) => '<td style="padding:5px 4px;border-bottom:1px solid var(--border);font-size:10px;color:var(--text-3)">' + (i + 1) + '</td>';
-  const cRows = g.charge.map((it, i) => '<tr>' + n(i) + nm(it) + '<td style="' + td + '">' + ydNum(it.countIn) + '</td><td style="' + td + '">' + ydNum(it.waste) + '</td><td style="' + td + '">' + ydNum(it.countOut) + '</td></tr>').join('');
+  const cRows = g.charge.map((it, i) => '<tr>' + n(i) + nm(it) + '<td style="' + td + ';color:var(--text-2)">' + ydNum(it.preRestock) + '</td><td style="' + td + '">' + ydNum(it.countIn) + '</td><td style="' + td + ';color:#2563EB">' + ydManual(it) + '</td><td style="' + td + '">' + ydNum(it.waste) + '</td><td style="' + td + '">' + ydNum(it.countOut) + '</td><td style="' + td + ';color:var(--text-3)">' + ydNum(it.afterCountOut) + '</td></tr>').join('');
   const nRows = g.nonch.map((it, i) => '<tr>' + n(i) + nm(it) + '<td style="' + td + '">' + ydNum(it.countOut) + '</td></tr>').join('');
   const opts = data.stands.map((x, i) => '<option value="' + i + '"' + (i === idx ? ' selected' : '') + '>' + escapeHtml(x.stand) + '</option>').join('');
   whSheet('<div style="font-weight:850;font-size:17px">📋 Yellow Dog copy-paste</div>' +
@@ -16501,14 +16548,16 @@ function ydPasteOpen(idx) {
     '<div style="display:flex;gap:6px;margin-bottom:10px"><button class="btn btn-ghost" style="margin:0;flex:1" ' + (idx > 0 ? 'onclick="ydPasteOpen(' + (idx - 1) + ')"' : 'disabled') + '>‹ Prev stand</button><button class="btn btn-ghost" style="margin:0;flex:1" ' + (idx < data.stands.length - 1 ? 'onclick="ydPasteOpen(' + (idx + 1) + ')"' : 'disabled') + '>Next stand ›</button></div>' +
     '<div style="font-weight:800;margin-top:4px">Reconciliation — Chargeables (' + g.charge.length + ')</div>' +
     '<button class="btn btn-primary" style="margin:6px 0" onclick="ydCopy(\'charge\')">📋 Copy Count In · Waste · Count Out</button>' +
-    (g.charge.length ? tbl('<th style="' + th + '">Count In</th><th style="' + th + '">Waste</th><th style="' + th + '">Count Out</th>', cRows) : '<div style="font-size:12px;color:var(--text-3)">None</div>') +
+    '<div style="display:flex;gap:6px;margin:0 0 6px"><button class="btn btn-ghost" style="margin:0;flex:1;font-size:12px" onclick="ydCopy(\'pre\')">📋 Copy Restock (before Count In)</button><button class="btn btn-ghost" style="margin:0;flex:1;font-size:12px" onclick="ydCopy(\'manual\')">📋 Copy Manual Restock</button></div>' +
+    '<div style="font-size:11px;color:var(--text-2);margin:0 0 6px">Restocks are split by time: <b>Restock</b> = delivered before Count In (already in Count In — Yellow Dog\'s Restock column only). <b>Manual</b> = delivered during the game. <b>After Out</b> = after Count Out, for the next game — not part of this game.</div>' +
+    (g.charge.length ? tbl('<th style="' + th + '">Restock</th><th style="' + th + '">Count In</th><th style="' + th + '">Manual</th><th style="' + th + '">Waste</th><th style="' + th + '">Count Out</th><th style="' + th + '">After Out</th>', cRows) : '<div style="font-size:12px;color:var(--text-3)">None</div>') +
     ordBox('charge') +
     '<div style="font-weight:800;margin-top:14px">Non-Chargeables & Supplies (' + g.nonch.length + ')</div>' +
     '<button class="btn btn-primary" style="margin:6px 0" onclick="ydCopy(\'nonch\')">📋 Copy Count Out</button>' +
     (g.nonch.length ? tbl('<th style="' + th + '">Count Out</th>', nRows) : '<div style="font-size:12px;color:var(--text-3)">None</div>') +
     ordBox('nonch') +
     (g.extra.length ? '<div style="font-weight:800;margin-top:14px;color:#B45309">⚠️ Not in the copy (' + g.extra.length + ') — enter by hand if Yellow Dog has them</div>' +
-      g.extra.map(it => '<div style="font-size:11px;padding:3px 0;border-bottom:1px solid var(--border)">' + escapeHtml(it.itemName) + ' — In ' + ydNum(it.countIn) + ' · Waste ' + ydNum(it.waste) + ' · Out ' + ydNum(it.countOut) + '</div>').join('') : '') +
+      g.extra.map(it => '<div style="font-size:11px;padding:3px 0;border-bottom:1px solid var(--border)">' + escapeHtml(it.itemName) + ' — ' + (ydNum(it.preRestock) ? 'Restock ' + ydNum(it.preRestock) + ' · ' : '') + 'In ' + ydNum(it.countIn) + (ydManual(it) ? ' · Manual ' + ydManual(it) : '') + ' · Waste ' + ydNum(it.waste) + ' · Out ' + ydNum(it.countOut) + (ydNum(it.afterCountOut) ? ' · After Out ' + ydNum(it.afterCountOut) : '') + '</div>').join('') : '') +
     '<button class="btn btn-ghost" style="margin-top:12px" onclick="ydPasteCSV()">⬇️ Download all stands (Yellow Dog order)</button>');
 }
 function ydSheetHtml(s, g) {
@@ -16537,25 +16586,28 @@ function ydCopy(which) {
   const g = ydSplit(s);
   const txt = which === 'charge'
     ? g.charge.map(it => [ydNum(it.countIn), ydNum(it.waste), ydNum(it.countOut)].join('\t')).join('\n')
+    : which === 'pre' ? g.charge.map(it => String(ydNum(it.preRestock))).join('\n')
+    : which === 'manual' ? g.charge.map(it => String(ydManual(it))).join('\n')
     : g.nonch.map(it => String(ydNum(it.countOut))).join('\n');
-  const n = which === 'charge' ? g.charge.length : g.nonch.length;
+  const n = which === 'nonch' ? g.nonch.length : g.charge.length;
   const done = () => toast('📋 Copied ' + n + ' rows — paste into Yellow Dog');
   const fallback = () => { const ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { toast('Copy blocked — use the download instead', 'error'); } ta.remove(); };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fallback); else fallback();
 }
+// fix-191: during-game warehouse/Force restocks (ledger), else the stand's own Transfer form.
+function ydManual(it) { return it.restockIn !== undefined ? ydNum(it.restockIn) : (it.s2sIn === undefined && it.transferIn !== undefined && it.transferIn !== '' ? ydNum(it.transferIn) : 0); }
 function ydPasteCSV() {
   const data = state.mgrInvData;
   if (!data || !data.stands) return toast('Load inventory first', 'error');
   const q = v => { const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-  let csv = 'Stand,Yellow Dog Stand,Tab,#,Description,Count In,In-Event Restocks,S to S Tran In,S to S Tran Out,Waste,Count Out\n';
-  // Restocks: warehouse deliveries from the ledger, else the stand's own Transfer form.
-  const rs = it => it.restockIn !== undefined ? ydNum(it.restockIn) : (it.s2sIn === undefined && it.transferIn !== undefined && it.transferIn !== '' ? ydNum(it.transferIn) : 0);
-  const mv = it => [rs(it), ydNum(it.s2sIn), ydNum(it.s2sOut)];
+  // fix-191: restocks split by time against the stand's Count In / Count Out.
+  let csv = 'Stand,Yellow Dog Stand,Tab,#,Description,Restock (before Count In - already in Count In),Count In,Manual Restock (during game),S to S Tran In,S to S Tran Out,Waste,Count Out,After Count Out (next game - not this game)\n';
+  const row = it => [ydNum(it.preRestock), ydNum(it.countIn), ydManual(it), ydNum(it.s2sIn), ydNum(it.s2sOut), ydNum(it.waste), ydNum(it.countOut), ydNum(it.afterCountOut)];
   data.stands.forEach(s => {
     const g = ydSplit(s), y = g.ydStand || '(app sheet order)';
-    g.charge.forEach((it, i) => { csv += [s.stand, y, 'Chargeables', i + 1, it.ydName || it.itemName, ydNum(it.countIn)].concat(mv(it), [ydNum(it.waste), ydNum(it.countOut)]).map(q).join(',') + '\n'; });
-    g.nonch.forEach((it, i) => { csv += [s.stand, y, 'Non-Chargeables & Supplies', i + 1, it.ydName || it.itemName, '', '', '', '', '', ydNum(it.countOut)].map(q).join(',') + '\n'; });
-    g.extra.forEach(it => { csv += [s.stand, y, 'NOT IN YELLOW DOG LIST - enter by hand', '', it.itemName, ydNum(it.countIn)].concat(mv(it), [ydNum(it.waste), ydNum(it.countOut)]).map(q).join(',') + '\n'; });
+    g.charge.forEach((it, i) => { csv += [s.stand, y, 'Chargeables', i + 1, it.ydName || it.itemName].concat(row(it)).map(q).join(',') + '\n'; });
+    g.nonch.forEach((it, i) => { csv += [s.stand, y, 'Non-Chargeables & Supplies', i + 1, it.ydName || it.itemName, '', '', '', '', '', '', ydNum(it.countOut), ''].map(q).join(',') + '\n'; });
+    g.extra.forEach(it => { csv += [s.stand, y, 'NOT IN YELLOW DOG LIST - enter by hand', '', it.itemName].concat(row(it)).map(q).join(',') + '\n'; });
   });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
