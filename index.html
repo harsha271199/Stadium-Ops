@@ -5675,7 +5675,7 @@
     Date.prototype[fn]=function(loc,opt){opt=Object.assign({timeZone:'America/Phoenix'},opt||{});return orig.call(this,loc,opt);};
   });
 })();
-const BUILD_TAG = '2026-12-14-fix-192';
+const BUILD_TAG = '2026-12-14-fix-193';
 const state = {
   user: null,
   attendance: 'not_started',
@@ -8515,7 +8515,7 @@ async function syncMyStandFromSchedule(force){
   if(!u||!u.empId||String(u.empId).startsWith('NPO-')||u.isNpo||u.isSubcontractor)return;
   if(!force&&Date.now()-_standSyncAt<30000)return;
   _standSyncAt=Date.now();
-  const rows=await sb('schedule?employee_id=like.*'+encodeURIComponent(String(u.empId).slice(-5))+'&event_date=in.('+[...new Set([localISODate(),stadiumDay()])].join(',')+')&is_test=neq.true&select=employee_id,worker_name,location,event_name,role').catch(()=>({_err:true}));
+  const rows=await sb('schedule?employee_id=like.*'+encodeURIComponent(String(u.empId).slice(-5))+'&event_date=in.('+[...new Set([localISODate(),stadiumDay()])].join(',')+')&is_test=neq.true&select=employee_id,worker_name,location,event_name,role,start_time,end_time').catch(()=>({_err:true}));
   if(rows._err||!Array.isArray(rows)||!rows.length)return;
   const mine=rows.filter(r=>String(r.employee_id)===String(u.empId));
   let pick=mine.length?mine:loginPickByName(rows,String(u.name||'').split(',')[0],r=>r.worker_name,r=>r.employee_id).rows;

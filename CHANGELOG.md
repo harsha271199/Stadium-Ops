@@ -4,6 +4,15 @@ Builds are tagged in `index.html` as `BUILD_TAG` and shown on the login
 screen footer. Newest first. Dates are the build date, not necessarily
 the deploy date — always verify the tag on the live site after deploying.
 
+## 2026-12-14-fix-193 · Two shifts on one day stay on the right stand
+
+- The 30-second "were you moved?" check read the schedule without shift times, so someone with
+  a morning DFA shift and an afternoon MAS shift was moved to the afternoon stand early
+  (12/14: Avinash 113P → 210 at 9:01 AM; Vidya did 232's Count In at 7:32 AM from BEV MKT).
+  It now reads start/end times and picks the shift happening now, the same rule as sign-in.
+- Checked read-only on the real 12/14 schedule: at 9 AM Avinash 113P, Yuvraj DFA 111, Vidya
+  BEV MKT; at noon 210, 209P, 232. Includes fix-191 and fix-192.
+
 ## 2026-12-14-fix-192 · Supervisor on both venues sees both
 
 - On a two-venue day, a Concessions Supervisor scheduled at BOTH venues (Steven Skinner,
