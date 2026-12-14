@@ -4,6 +4,15 @@ Builds are tagged in `index.html` as `BUILD_TAG` and shown on the login
 screen footer. Newest first. Dates are the build date, not necessarily
 the deploy date — always verify the tag on the live site after deploying.
 
+## 2026-12-14-fix-192 · Supervisor on both venues sees both
+
+- On a two-venue day, a Concessions Supervisor scheduled at BOTH venues (Steven Skinner,
+  12/14 Graduation: 210 at Mountain America Stadium + DFA 143) now sees every stand at both.
+  fix-188 used only the first schedule row it found, so he saw MAS only.
+- Supervisors at one venue are unchanged (Ebony 12/14: MAS stands only, DFA hidden).
+- Checked read-only against the real 12/14 schedule: fix-191 Steven = 4 MAS stands;
+  fix-192 Steven = all 10 stands; Ebony = 4 MAS stands in both.
+
 ## 2026-12-12-fix-191 · Yellow Dog download splits restocks by time
 
 - Every restock, Force Restock, undo and stand-to-stand transfer is placed by its time against

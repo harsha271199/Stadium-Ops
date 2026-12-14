@@ -5675,7 +5675,7 @@
     Date.prototype[fn]=function(loc,opt){opt=Object.assign({timeZone:'America/Phoenix'},opt||{});return orig.call(this,loc,opt);};
   });
 })();
-const BUILD_TAG = '2026-12-12-fix-191';
+const BUILD_TAG = '2026-12-14-fix-192';
 const state = {
   user: null,
   attendance: 'not_started',
@@ -5977,14 +5977,18 @@ async function svVenueRefresh() {
       const rows = await sb('schedule?is_test=not.is.true&event_date=in.(' + days + ')&' + SV_SEL);
       if (!Array.isArray(rows)) return;
       const tail = String(u.empId || '').slice(-5);
-      const me = rows.find(r => tail && String(r.employee_id || '').endsWith(tail));
+      // fix-192: all of this supervisor's rows today — scheduled at both venues = sees both.
+      const meRows = rows.filter(r => tail && String(r.employee_id || '').endsWith(tail));
+      const me = meRows[0];
+      const myKeys = new Set(meRows.length ? meRows.map(r => svVenueKey(r.site)) : (u.site ? [svVenueKey(u.site)] : []));
       const myKey = me ? svVenueKey(me.site) : (u.site ? svVenueKey(u.site) : null);
       const venues = new Map();
       rows.forEach(r => { if (!r.location) return; const k = svVenueKey(r.site); if (!venues.has(k)) venues.set(k, new Set()); venues.get(k).add(r.location); });
       let other = null;
-      if (myKey && venues.size > 1) {
-        const mine = venues.get(myKey) || new Set(); other = new Set();
-        venues.forEach((s, k) => { if (k !== myKey) s.forEach(x => { if (!mine.has(x)) other.add(x); }); });
+      if (myKeys.size && venues.size > 1) {
+        const mine = new Set(); myKeys.forEach(k => (venues.get(k) || new Set()).forEach(x => mine.add(x)));
+        other = new Set();
+        venues.forEach((s, k) => { if (!myKeys.has(k)) s.forEach(x => { if (!mine.has(x)) other.add(x); }); });
         if (!other.size) other = null;
       }
       state._svOther = other; state._svKey = key; state._svAt = Date.now();
