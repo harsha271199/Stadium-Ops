@@ -5675,7 +5675,7 @@
     Date.prototype[fn]=function(loc,opt){opt=Object.assign({timeZone:'America/Phoenix'},opt||{});return orig.call(this,loc,opt);};
   });
 })();
-const BUILD_TAG = '2026-12-14-fix-193';
+const BUILD_TAG = '2026-12-14-fix-194';
 const state = {
   user: null,
   attendance: 'not_started',
@@ -8366,10 +8366,14 @@ async function api(action, data) {
       // One line per person, under the stand they ended the day at. Keyed by
       // stand+person before, so a worker moved 220B → 203P → 220B left an open
       // "still on" line at 203P (10/24: 203P showed 3 bartenders, not 2).
-      const map = {};
+      // fix-194: checked out, then checked in again later (second shift / second
+      // game) = a new line of its own, so the gap between shifts isn't paid.
+      const map = {}, tsSegs = [];
       att.forEach(r => {
         const k = String(r.employee_id);
-        const e = (map[k] = map[k] || { stand:r.stand, stands:[], empId:r.employee_id, name:r.worker_name, timeIn:null, timeOut:null, breaks:[], _openBreak:null, breakMins:0, lastSeen:null, lastStatus:null });
+        if (map[k] && map[k].timeIn && map[k].timeOut && r.status === 'working') map[k] = null;
+        if (!map[k]) { map[k] = { stand:r.stand, stands:[], empId:r.employee_id, name:r.worker_name, timeIn:null, timeOut:null, breaks:[], _openBreak:null, breakMins:0, lastSeen:null, lastStatus:null }; tsSegs.push(map[k]); }
+        const e = map[k];
         if (r.stand && e.stands[e.stands.length-1] !== r.stand) e.stands.push(r.stand);
         if (r.stand) e.stand = r.stand;
         const t = new Date(r.updated_at);
@@ -8393,8 +8397,10 @@ async function api(action, data) {
         // the sheet rather than still showing their old clock times.
       });
 
-      const rows = Object.values(map)
-        .filter(e => e.lastStatus !== 'absent') // real fix for "some are absent, remove them" — a correction to absent now actually removes the row instead of leaving stale clock times
+      const tsKept = tsSegs.filter(e => e.lastStatus !== 'absent' && !(e.timeIn == null && e.lastStatus === 'ended'));
+      const tsN = {}, tsI = {};
+      tsKept.forEach(e => { const k = String(e.empId); tsN[k] = (tsN[k] || 0) + 1; });
+      const rows = tsKept // real fix for "some are absent, remove them" — a correction to absent now actually removes the row instead of leaving stale clock times
         .map(e => {
         const end = e.timeOut;
         let mins = e.timeIn ? Math.round(((end || e.lastSeen) - e.timeIn) / 60000) - e.breakMins : 0;
@@ -8405,7 +8411,7 @@ async function api(action, data) {
           name: e.name, empId: e.empId, role: roleMap[e.empId] || '',
           timeIn: e.timeIn, breakIns: e.breaks.map(b => b.in), breakOuts: e.breaks.filter(b => b.out).map(b => b.out),
           timeOut: end, stillWorking: !end, breakMins: e.breakMins, hours: Math.round(mins / 6) / 10,
-          note: e.stands.length > 1 ? 'Moved: ' + e.stands.join(' → ') : ''
+          note: [tsN[String(e.empId)] > 1 ? 'Shift ' + (tsI[String(e.empId)] = (tsI[String(e.empId)] || 0) + 1) + ' of ' + tsN[String(e.empId)] : '', e.stands.length > 1 ? 'Moved: ' + e.stands.join(' → ') : ''].filter(Boolean).join(' · ')
         };
       });
 

@@ -4,6 +4,17 @@ Builds are tagged in `index.html` as `BUILD_TAG` and shown on the login
 screen footer. Newest first. Dates are the build date, not necessarily
 the deploy date — always verify the tag on the live site after deploying.
 
+## 2026-12-14-fix-194 · Time sheet: one line per shift
+
+- Checked out, then checked in again later (morning DFA + afternoon MAS on 12/14, or the
+  12/04 game-1 close-out and game-2 re-check-in) now shows as two lines — "Shift 1 of 2",
+  "Shift 2 of 2" — each with its own Time-In, Time-Out, breaks and hours, under that
+  shift's stand. Before it was one line from first in to last out, and the gap was paid.
+- Moves during one shift (no check-out) stay one line. Absent corrections still remove the
+  shift they apply to. Screen, CSV and print follow the same lines.
+- Read-only check on live data: 12/14 Yuvraj = DFA 111 7:17–10:09 + 209P from 11:38;
+  12/04 total 179.7 h → 139.3 h (the 5:01–6:30 PM gap is no longer counted).
+
 ## 2026-12-14-fix-193 · Two shifts on one day stay on the right stand
 
 - The 30-second "were you moved?" check read the schedule without shift times, so someone with
