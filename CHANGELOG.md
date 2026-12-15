@@ -4,6 +4,19 @@ Builds are tagged in `index.html` as `BUILD_TAG` and shown on the login
 screen footer. Newest first. Dates are the build date, not necessarily
 the deploy date — always verify the tag on the live site after deploying.
 
+## 2026-12-15-fix-195 · Yellow Dog: restock after Count Out goes into Count Out
+
+- Download / copy-paste follow the manager's rule: **Count In** (anything delivered before
+  Count In is already in it) · **Manual Restock** (delivered during the game) · S to S In/Out ·
+  Waste · **Count Out = counted + delivered after Count Out** (40 cups counted + 40 restocked
+  after = 80, the stock the stand closed with and the next game's expected).
+- The separate "Restock (before Count In)" and "After Count Out" columns are removed; the CSV
+  keeps two (info) columns at the end — Counted Out on sheet, Added after Count Out — to check.
+- Copy-paste screen: Count In · Manual · Waste · Count Out (changed ones show counted+added);
+  "Copy Count In · Waste · Count Out" and the Non-Chargeables copy use the new Count Out.
+- Read-only check: 11/25 DFA 143 Coors 15+12=27, Dos Equis 17+12=29, Life Water 15+24=39,
+  DFA 111 hot dogs 0+25=25 (same as the hand-made 11/25 sheet). Includes fix-191 to fix-194.
+
 ## 2026-12-14-fix-194 · Time sheet: one line per shift
 
 - Checked out, then checked in again later (morning DFA + afternoon MAS on 12/14, or the
